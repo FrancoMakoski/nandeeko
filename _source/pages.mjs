@@ -1,0 +1,99 @@
+import {icon as i} from './icons.mjs';
+import {support,storefront} from './catalog.mjs';
+import {accordion} from './products.mjs';
+
+export function ideas(ctx){
+ const {t,c,a,img,navi,link,live,soon,dollars}=ctx;
+ const title=t('Desk ideas','Ideas para tu escritorio');
+ const uses=[
+  ['writing',t('Keep the writing side clear','Deja espacio para escribir'),t('Put the drawer unit in the back corner of your desk. Attach both pen holders on the side closest to your writing hand, then give your open notebook the space in front of you.','Coloca la cajonera en una esquina del fondo. Fija los dos portalápices del lado de tu mano dominante y reserva el frente para abrir el cuaderno.')],
+  ['screen',t('Give the screen some space','Despeja el espacio frente a la pantalla'),t('Leave the area between your keyboard and monitor free. Move small cables into a drawer and set the phone stand to one side so a notification won’t cover what you’re reading.','Despeja el área entre el teclado y el monitor. Guarda los cables pequeños en un cajón y coloca el teléfono a un lado para que no tape lo que estás leyendo.')],
+  ['small',t('Make a small desk do double duty','Aprovecha un escritorio pequeño'),t('Switch from computer to paper by keeping chargers and pens together at the back. The separate phone stand can move with you when you change seats.','Guarda cargadores y lápices en un solo sitio al fondo para pasar de la computadora al papel. Puedes mover el soporte independiente cuando cambies de asiento.')]
+ ];
+ return `<div class="wrap">${navi(title)}
+  <div class="page-heading"><h1>${t('A desk to <em>make yours.</em>','Un escritorio <em>a tu manera.</em>')}</h1>
+   <p>${t('Explore the pieces in this workspace. The headphone and device stands are design previews.','Explora las piezas de este escritorio. Los soportes para auriculares y dispositivos siguen en desarrollo.')}</p>
+  </div>
+  <div class="lookbook">
+   ${img('office',t('A bright home office with bamboo storage, headphones and a laptop on an oak desk.','Escritorio de roble iluminado con un organizador de bambú, auriculares y una computadora.'),'','94vw',true)}
+   ${c.map((x,j)=>`<div class="hotspot js spot-${x.id}"><button type="button" class="hot-target" aria-label="${x.name}" aria-controls="spot-${j}" aria-expanded="false">${i('plus',18)}</button>
+    <a class="hot-info" href="${link(x.id)}" id="spot-${j}"><span><strong>${x.name}</strong><small>${x.live?`<span class="available-label">${live}</span>`:soon}</small></span>${i('arrow',18)}</a></div>`).join('')}
+  </div>
+  <div class="lookbook-list">${[c[1],c[2],c[0]].map(x=>a(x.id,`${img(x.id,'','','90px')}<span>${x.name}<small>${x.live?`<span class="available-label">${live}</span>`:soon}</small></span>${i('next',16)}`,'idea-link')).join('')}</div>
+  <section class="feature-list" data-reveal><h2>${t('Three ways to make space','Tres maneras de ganar espacio')}</h2>
+   <div class="cards">${uses.map(([key,name,detail])=>`<article class="feature idea">${img(key,name,'','(max-width:680px) 94vw,31vw')}<h3>${name}</h3><p>${detail}</p></article>`).join('')}</div>
+   <div class="center-action">${a('organizer',t('Explore the organizer','Ver el organizador')+i('arrow',18),'btn')}</div>
+  </section>
+ </div>`;
+}
+
+export function story(ctx){
+ const {t,a,img,navi,browse}=ctx;
+ return `<div class="wrap">${navi(t('Our story','Nuestra historia'))}
+  <section class="story-intro">
+   <div class="editorial">
+    <p class="eyebrow"><span></span>${t('Our story','Nuestra historia')}</p>
+    <h1>${t('A little room <em>to work.</em>','Un poco de espacio <em>para trabajar.</em>')}</h1>
+    <p>${t('An open notebook, a phone and a cup of pens can fill a small desk before the work even begins. At NANDEEKO, that’s the problem we design around.','Un cuaderno abierto, un teléfono y un vaso de lápices pueden ocupar toda la mesa antes de empezar a trabajar. En NANDEEKO diseñamos para resolver ese problema.')}</p>
+   </div>
+   ${img('writing',t('A tidy bamboo organizer beside a silver laptop.','Organizador de bambú junto a una portátil.'),'','(max-width:720px) 94vw, 48vw',true)}
+  </section>
+  <section class="story-chapter" data-reveal>
+    ${img('pencils',t('The end grain above two bamboo pen holders.','Detalle de la veta sobre dos portalápices de bambú.'))}
+    <div class="editorial"><h2>${t('Small choices, <em>made visible.</em>','Detalles <em>que se notan.</em>')}</h2>
+    <p>${t('A curved opening on each drawer takes the place of a handle. Two separate pen holders move from one side to the other. The phone stand sits wherever you want it, even on a different table.','Una abertura curva en cada cajón sustituye al tirador. Los dos portalápices se pueden pasar de un lado al otro. El soporte del teléfono cabe donde lo necesites, incluso en otra mesa.')}</p>
+    ${a('organizer',t('See the bamboo organizer','Conoce el organizador')+i('arrow',18),'underline-link')}</div>
+  </section>
+  <section class="story-chapter reversed" data-reveal>
+    ${img('walnut',t('The rounded walnut cradle of the headphone stand design.','Cuna de nogal del diseño para auriculares.'))}
+    <div class="editorial"><h2>${t('On the <em>drawing board.</em>','En la <em>mesa de diseño.</em>')}</h2>
+    <p>${t('Where do the headphones go after the last call? How can several devices share a corner? We’re exploring both questions in walnut and bamboo. The concept images show our current designs. Details may change before release.','¿Dónde dejar los auriculares después de una llamada? ¿Cómo compartir una esquina entre varios dispositivos? Estamos explorando ambas preguntas con nogal y bambú. Los diseños en desarrollo pueden cambiar.')}</p>
+    ${browse}</div>
+  </section>
+ </div>`;
+}
+
+export function helpPage(ctx){
+ const {t,a,navi,vid,manual,buy}=ctx;
+ const steps=[
+  [t('Open both drawers','Abre los dos cajones'),t('Take the two pen holders out of the bottom drawer. Look in the top drawer for the back panel, base and spare stickers.','En el cajón inferior están los dos portalápices. Busca el respaldo, la base y los adhesivos de repuesto en el superior.')],
+  [t('Attach the pen holders','Coloca los portalápices'),t('Set the holders against either side of the drawer unit, with the bottom edges aligned. The magnets hold them in place. Pull straight away to move them.','Apoya los portalápices contra el costado que prefieras y alinea los bordes inferiores. Los imanes los mantienen sujetos. Tira hacia afuera para cambiarlos de lugar.')],
+  [t('Set the phone angle','Elige la inclinación'),t('Turn the wide end of the base toward you. Slide its narrow end through the lower slot for a more upright angle or the upper slot for more tilt. Remove the phone and base before switching.','Orienta el extremo ancho de la base hacia ti. Pasa el estrecho por la ranura inferior para una posición más vertical o por la superior para inclinar más el teléfono. Retira el teléfono y la base antes de cambiar de ranura.')]
+ ];
+ const faqs=[
+  [t('What are the round stickers for?','¿Para qué sirven los adhesivos redondos?'),t('They’re spare covers for exposed magnets inside the drawer unit or pen holders. You don’t need them to attach the holders.','Son repuestos para cubrir imanes expuestos en el interior de la cajonera o de los portalápices. Los portalápices se sujetan con imanes.')],
+  [t('How big is the organizer?','¿Cuánto mide el organizador?'),t('The drawer unit is about 9.6 in wide, 6.1 in deep and 5.2 in tall. Allow extra space for the holders and phone stand.','La cajonera mide aproximadamente 24,5 cm de ancho, 15,5 cm de fondo y 13,3 cm de alto. Deja espacio adicional para los portalápices y el soporte.')+' '+a('organizer',t('View dimensions','Ver medidas'),'inline-link','#dimensions')],
+  [t('Where can I buy NANDEEKO products?','¿Dónde puedo comprar productos NANDEEKO?'),t('The bamboo desk organizer is available through Amazon US. The headphone and device stands are concepts. We have no release dates or preorders for them.','El organizador de escritorio se vende en Amazon EE. UU. Los soportes para auriculares y dispositivos son conceptos que todavía no tienen fecha de venta ni reservas.')+` <a class="inline-link" target="_blank" rel="noopener noreferrer" href="${storefront}">${t('Visit Amazon','Ir a Amazon')} ${i('external',14)}</a>`],
+  [t('How do I track or return an order?','¿Cómo hago el seguimiento o la devolución?'),t('Open Your Orders on Amazon, select your NANDEEKO order and review the delivery or return options shown for that purchase.','Abre Mis pedidos en Amazon, selecciona tu pedido de NANDEEKO y consulta las opciones de entrega o devolución disponibles para esa compra.')+` <a class="inline-link" target="_blank" rel="noopener noreferrer" href="https://www.amazon.com/gp/your-account/order-history">${t('Your Orders','Mis pedidos')} ${i('external',14)}</a>`]
+ ];
+ return `<div class="wrap">${navi(t('Support','Ayuda'))}
+  <div class="page-heading"><h1>${t('Product <em>support.</em>','Estamos para <em>ayudarte.</em>')}</h1>
+   <div class="jump-links">${a('help',t('Setup','Montaje'),'text-btn','#setup')}${a('help',t('FAQs','Preguntas'),'text-btn','#questions')}${a('help',t('Contact us','Contacto'),'text-btn','#contact')}</div>
+  </div>
+  <section class="setup" id="setup">
+   <div class="guide-player">${vid}<div class="bottom-actions">${manual}<span>${t('Video · 1 min 03 sec','Video · 1 min 03 s')}</span></div></div>
+   <div class="steps"><h2>${t('Bamboo organizer setup','Montaje del organizador')}</h2>
+    <ol>${steps.map(([name,detail])=>`<li><h3>${name}</h3><p>${detail}</p></li>`).join('')}</ol>
+   </div>
+  </section>
+  <section class="questions" id="questions"><h2>${t('Common questions','Preguntas frecuentes')}</h2>
+   <div>${faqs.map(([name,detail])=>accordion(name,`<p>${detail}</p>`)).join('')}</div>
+  </section>
+  <section class="contact-panel" id="contact"><div><h2>${t('Still need a hand?','¿Necesitas ayuda?')}</h2><p>${t('For product questions, parts or business inquiries, email our team.','Escríbenos por dudas sobre productos, piezas o consultas comerciales.')}</p></div>
+    <div class="mail-actions"><a class="btn" href="mailto:${support}">${i('mail',20)}${support}</a>
+    <button class="icon-btn copy js" type="button" aria-label="${t('Copy email address','Copiar correo')}" data-copy="${support}">${i('copy',20)}</button>
+    <span role="status" id="copy-status"></span></div>
+  </section>
+ </div>`;
+}
+
+export function privacy({t,a,navi}){
+ const title=t('Privacy','Privacidad');
+ return `<div class="wrap">${navi(title)}<article class="prose"><h1>${title}</h1>
+  <p>${t('This site is a product catalog. You can browse without creating an account or entering payment details.','Este sitio es un catálogo de productos. Puedes navegar sin crear una cuenta ni introducir datos de pago.')}</p>
+  <h2>${t('Saved products','Favoritos')}</h2><p>${t('When you tap a heart, your browser stores the product identifier on your device. Remove it by tapping the heart again or clear site data in your browser. The list is not sent to NANDEEKO.','Al tocar un corazón, el navegador guarda el identificador de ese producto en tu dispositivo. Para eliminarlo, vuelve a tocarlo o borra los datos del sitio en el navegador. La lista no se envía a NANDEEKO.')}</p>
+  <h2>${t('Site delivery','Funcionamiento del sitio')}</h2><p>${t('GitHub Pages hosts this site and may process connection data, including IP addresses. Search runs in your browser. This catalog uses no advertising pixels or analytics cookies.','GitHub Pages aloja el sitio y puede procesar datos de conexión, como direcciones IP. La búsqueda funciona en tu navegador. Este catálogo no usa píxeles publicitarios ni cookies de analítica.')}</p>
+  <p><a class="inline-link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">${t('GitHub privacy statement','Privacidad de GitHub')} ${i('external',15)}</a></p>
+  <h2>${t('Orders and email','Pedidos y correo')}</h2><p>${t('Amazon handles orders and payment on its own site, under its own privacy notice. Email links open your email app. If you send a message, the team receives your address and what you choose to share to help with your request.','Amazon gestiona los pedidos y el pago en su sitio y aplica su propio aviso de privacidad. Los enlaces de correo abren tu aplicación de correo. Si envías un mensaje, recibimos tu dirección y el contenido que decidas compartir para atender la consulta.')}</p>
+  <a class="underline-link" href="mailto:${support}">${support} ${i('external',16)}</a></article></div>`;
+}

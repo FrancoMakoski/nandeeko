@@ -1,114 +1,23 @@
-# Brief de Imagenes para NANDEEKO
+# NANDEEKO · Imágenes del catálogo
 
-Actualizado el 22 de mayo de 2026 con el nuevo estado del proyecto:
+La colección combina el logotipo original en negro, papel marfil, verde oscuro y escenas de bambú y nogal con luz natural. El diseño editorial usa Newsreader en los títulos y DM Sans para lectura, controles y medidas.
 
-- FBA-001 ya tiene cuatro renders nuevos aprobados para web.
-- FBA-002 ya no debe tratarse como un solo producto.
-- FBA-002 ahora debe presentarse como una familia de cuatro variantes:
-  `FBA-002-1`, `FBA-002-2`, `FBA-002-3`, `FBA-002-4`.
+## Composición
 
-## 1. Imagenes actuales dentro del proyecto
+| Zona | Tratamiento |
+|---|---|
+| Portada | Una escena horizontal 2,35 a 1 y otra vertical 2 a 3 por producto. Dejar libre la zona de lectura a la izquierda o arriba. |
+| Colección | Vista completa con fondo de estudio claro. La segunda imagen muestra un detalle o una pieza en uso. |
+| Ficha | Mostrar la configuración, los materiales y los accesorios incluidos. Identificar con claridad cada prototipo. |
+| Inspiración | Las etiquetas de producto son enlaces nativos superpuestos a la escena. El listado de la misma sección ofrece otra vía para navegar. |
+| Imágenes sociales | JPEG de 1200 por 630 píxeles con el producto principal visible. |
 
-Estas son las imagenes que la web debe usar ahora mismo:
+## Entregables
 
-| Archivo | Producto | Uso recomendado |
-| --- | --- | --- |
-| `fba001-hero-render.png` | FBA-001 | Hero principal de la home |
-| `fba001-desk-context-render.png` | FBA-001 | Imagen principal de la galeria |
-| `fba001-detail-render.png` | FBA-001 | Detalle de material y acabado |
-| `fba001-top-view-render.png` | FBA-001 | Vista cenital para capacidad y distribucion |
-| `nandeeko-logo.png` | Marca | Logo |
-| `favicon-32x32.png` | Marca | Favicon |
+- Las escenas de ambiente se usan para ilustrar el uso. Las vistas de estudio y los giros parten de modelos 3D de producto.
+- Las imágenes de la colección se publican en WebP. La portada incluye AVIF y una alternativa en WebP para cada tamaño.
+- La vista frontal del organizador conserva la escala común de la cajonera, los dos portalápices y el soporte de teléfono.
+- Los diseños en desarrollo se presentan sin precio, fecha de lanzamiento ni opción de compra.
+- No incorporar textos en los fondos de portada. Los textos se traducen en las plantillas y son accesibles desde el navegador.
 
-Las imagenes viejas tipo Amazon se retiraron de la web porque ya no representan el nivel visual que necesita la marca.
-
-## 2. Lo que ya esta resuelto
-
-FBA-001 ya tiene una direccion visual correcta para una web tipo marca:
-
-- luz suave
-- escritorio limpio
-- bamboo bien resuelto
-- espacio negativo
-- composicion editorial
-
-Con esos cuatro renders ya se puede sostener una presentacion mucho mejor de FBA-001.
-
-## 3. Nueva estrategia para FBA-002
-
-FBA-002 no debe mostrarse como un solo render aislado.
-La estrategia correcta es mostrarlo como una serie de desarrollo.
-
-### Estructura recomendada
-
-1. Una imagen hero por cada variante.
-2. Detalles solo para la variante finalista o para las dos variantes finalistas.
-
-### Por que esta estrategia es mejor
-
-- evita comunicar una sola solucion cuando todavia hay cuatro caminos abiertos
-- ordena mejor la conversacion con proveedores
-- permite comparar variantes con consistencia visual real
-- evita producir renders de detalle innecesarios antes de decidir la variante correcta
-
-## 4. Imagenes que faltan para FBA-002
-
-### Prioridad 1
-
-| Archivo final | Descripcion exacta |
-| --- | --- |
-| `fba002-1-hero-render.jpg` | Hero individual de la variante 1. |
-| `fba002-2-hero-render.jpg` | Hero individual de la variante 2. |
-| `fba002-3-hero-render.jpg` | Hero individual de la variante 3. |
-| `fba002-4-hero-render.jpg` | Hero individual de la variante 4. |
-
-### Prioridad 2
-
-| Archivo final | Descripcion exacta |
-| --- | --- |
-| `fba002-1-detail-render.jpg` | Detalle solo si la variante 1 pasa a finalista. |
-| `fba002-2-detail-render.jpg` | Detalle solo si la variante 2 pasa a finalista. |
-| `fba002-3-detail-render.jpg` | Detalle solo si la variante 3 pasa a finalista. |
-| `fba002-4-detail-render.jpg` | Detalle solo si la variante 4 pasa a finalista. |
-| `packaging-render.png` | Packaging o presentacion para sourcing. |
-
-## 5. Criterios visuales para el disenador
-
-### Direccion de arte
-
-- estilo editorial y premium
-- fondo calido y limpio
-- props discretos
-- misma luz para todas las variantes
-- misma camara para que la comparacion sea honesta
-
-### Lo que hay que mantener igual entre variantes FBA-002
-
-- altura de camara
-- distancia focal
-- angulo del producto
-- intensidad de luz
-- fondo
-- tipo de escritorio o superficie
-
-Si eso cambia entre variantes, la comparacion visual pierde calidad.
-
-### Lo que no debe aparecer
-
-- texto dentro de la imagen
-- flechas
-- claims
-- colores saturados
-- props infantiles
-- sombras duras
-- encuadres extremos
-
-## 6. Ruta de archivos
-
-Imagenes FBA-001 ya listas para uso directo:
-
-`C:\Users\franc_tcymweq\Desktop\Proyectos\Amazon\NANDEEKO\website\assets\`
-
-Imagenes futuras de FBA-002:
-
-`C:\Users\franc_tcymweq\Desktop\Proyectos\Amazon\NANDEEKO\website\assets\future-renders\`
+Los recursos anteriores se conservan como archivo del repositorio y quedan fuera de la navegación.

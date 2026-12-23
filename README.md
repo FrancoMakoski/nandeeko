@@ -1,43 +1,28 @@
-# NANDEEKO Website
+# NANDEEKO
 
-Static product website for `https://nandeeko.com`.
+Catálogo bilingüe de accesorios de escritorio. La página principal en inglés sirve al mercado estadounidense. [Español](es/index.html) conserva las mismas fichas, medidas, instrucciones y datos de contacto.
 
-## Files
+## Mantenimiento
 
-- `index.html` - public website content and metadata.
-- `styles.css` - responsive layout and NANDEEKO brand styling.
-- `script.js` - image gallery behavior and the FBA-002 unavailable message.
-- `assets/` - logo, favicon, Amazon listing photos for FBA-001, and the FBA-002 render.
-- `renders.html` - unlinked staging page for future render images.
-- `assets/future-renders/` - folder reserved for future render exports.
+Se puede abrir [index.html](index.html) directamente en un navegador moderno. El modo HTTP reproduce mejor la navegación del dominio y los favoritos entre páginas.
 
-## Product Links
+1. Editar las fichas, los estados y el enlace de compra en `_source/catalog.mjs`.
+2. Editar las plantillas correspondientes en `_source/`. Los estilos y las interacciones se mantienen en `styles.css` y `script.js`.
+3. Desde esta carpeta, ejecutar `node _source/build.mjs` con Node 20 o posterior. El generador usa módulos incorporados y lee los dos subtítulos WebVTT.
+4. Comprobar ambos idiomas, el contenido de `sitemap.xml`, la compra en Amazon US y la ruta `/review/` antes de publicar. Las páginas HTML son archivos generados.
 
-- FBA-001 opens the Amazon listing: `https://www.amazon.com/dp/B0DG7K2MKN`.
-- FBA-002 is marked as in development and shows `Not available yet` when the Amazon button is clicked.
-- Contact buttons use `mailto:info@nandeeko.com`.
+La vitrina enlaza el [organizador de bambú](https://www.amazon.com/dp/B0HFTSMHWN). El soporte de nogal para auriculares y el soporte de bambú para dispositivos son diseños en desarrollo. En sus fichas no se admiten pedidos ni reservas.
 
-## Deployment Notes
+El precio en dólares se muestra como referencia con una fecha de consulta. Al verificar una nueva oferta en Amazon, actualizar juntos `price.amount` y `price.date` en el catálogo, con el formato AAAA-MM-DD. La interfaz con JavaScript oculta las cifras tras siete días. La disponibilidad comercial requiere revisión al cambiar el inventario.
 
-Upload the contents of this folder to any static host, for example Netlify, Vercel static output, Cloudflare Pages, GitHub Pages, or a normal web hosting `public_html` directory.
+## Sitio publicado
 
-For `nandeeko.com`, point the domain DNS to the chosen host and make sure the host serves `index.html` from the web root. The canonical URL and social metadata already use `https://nandeeko.com/`.
+GitHub Pages sirve la raíz de la rama `master`. El dominio se especifica en `CNAME`. Los ajustes de dominio y certificado se administran en Pages. El generador local no modifica servicios de producción.
 
-No build step is required.
+- `review/index.html` abre la reseña del organizador en Amazon sin registrar datos del visitante.
+- `renders.html` conserva la dirección antigua y la dirige a las ideas de escritorio.
+- `assets/guides/` contiene el montaje en video, sus subtítulos y los manuales en los dos idiomas.
+- `assets/media/` contiene los recursos del [sistema visual](IMAGE-BRIEF.md).
+- `assets/studio/` contiene el visor 3D ya compilado y las vistas de 360°. Solo se cargan al abrirlos.
 
-## 301 Redirects
-
-The site includes common permanent redirect configs:
-
-- `_redirects` - Netlify and Cloudflare Pages style redirects.
-- `.htaccess` - Apache or cPanel hosting redirects.
-- `vercel.json` - Vercel redirects.
-
-Configured redirects:
-
-- `https://www.nandeeko.com/*` -> `https://nandeeko.com/*`
-- `http://www.nandeeko.com/*` -> `https://nandeeko.com/*`
-- `http://nandeeko.com/*` -> `https://nandeeko.com/*`
-- `/index.html` -> `/`
-
-Only the file supported by the chosen hosting provider will be used.
+La descarga del sitio incluye los avisos de licencia de DM Sans, Newsreader y Three.js. El catálogo no requiere un gestor de etiquetas, fuentes remotas, una base de datos ni credenciales de Amazon.

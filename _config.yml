@@ -1,0 +1,24 @@
+# Mantener en el repositorio las fuentes y referencias de las colecciones anteriores.
+exclude:
+  - README.md
+  - IMAGE-BRIEF.md
+  - _source
+  - .htaccess
+  - _redirects
+  - vercel.json
+  - assets/future-renders
+  - assets/fba001-desk-context-render.png
+  - assets/fba001-detail-render.png
+  - assets/fba001-hero-render.png
+  - assets/fba001-top-view-render.png
+  - assets/fba002-1-render.png
+  - assets/fba002-2-render.png
+  - assets/fba002-3-render.png
+  - assets/fba002-4-render.png
+  - .sass-cache
+  - .jekyll-cache
+  - .jekyll-metadata
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor

@@ -1,0 +1,16 @@
+# Mantener la salida de las plantillas estable al editar desde Windows.
+*.html text eol=lf
+*.css text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.vtt text eol=lf
+*.xml text eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.avif binary
+*.webp binary
+*.mp4 binary
+*.woff2 binary
+# El visor empaqueta Three.js, los shaders GLSL y el modelo GLB de Blender.
+assets/studio/viewer.js -text -diff -merge !eol linguist-generated=true

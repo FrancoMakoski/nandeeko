@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nandeeko.com/sitemap.xml

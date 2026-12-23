@@ -1,5 +1,6 @@
 // Regenera los HTML públicos sin dependencias externas. Compatible con GitHub Pages.
-import {mkdirSync,writeFileSync} from 'node:fs';
+import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {context,escape} from './layout.mjs';
@@ -8,7 +9,15 @@ import {home} from './home.mjs';
 import {product} from './products.mjs';
 import {ideas,story,helpPage,privacy} from './pages.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+// Al cambiar una toma también cambia su URL en el navegador y en los enlaces compartidos.
+// Las rutas directas anteriores siguen sirviendo la vista actual.
+const revisions=new Map();
+function versioned(file){
+ if(!revisions.has(file))revisions.set(file,createHash('sha256').update(readFileSync(resolve(root,file))).digest('hex').slice(0,12));
+ return file+'?v='+revisions.get(file);
+}
 function write(rel,data){
+ if(rel.endsWith('.html'))data=data.replace(/assets\/(?:media\/[a-z0-9-]+\.(?:webp|avif|jpg)|studio\/viewer\.js)(?=["' ,])/g,versioned);
  const file=resolve(root,rel);mkdirSync(dirname(file),{recursive:true});writeFileSync(file,data.trim().replace(/[ \t]+$/gm,'')+'\n','utf8');
 }
 const pages={home,ideas,story,help:helpPage,privacy};
@@ -72,8 +81,8 @@ function render(id,locale){
  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
  <meta name="twitter:card" content="summary_large_image">
  <link rel="icon" type="image/png" sizes="32x32" href="${prefix}assets/favicon-32x32.png">
- <link rel="stylesheet" href="${prefix}styles.css?v=26.12">
- <script src="${prefix}script.js?v=26.12" defer></script>
+ <link rel="stylesheet" href="${prefix}styles.css?v=26.12.2">
+ <script src="${prefix}script.js?v=26.12.2" defer></script>
  <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
  <noscript><style>.js,[data-price]{display:none!important}.before-pic,.before-label,.after-label{display:none}</style></noscript>
 </head>

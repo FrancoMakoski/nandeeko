@@ -34,6 +34,8 @@ export function catalog(t){
     ['left',t('Both pen holders on the left and the phone stand on the right.','Los dos portalápices a la izquierda y el soporte a la derecha.')],
     ['pencils',t('Close-up of the separate pen holders sitting against the side.','Detalle de los dos portalápices junto al costado.')],
     ['writing',t('Organizer beside a laptop on a small writing desk.','Organizador junto a una portátil en un escritorio pequeño.')],
+    ['inside',t('The base and inner edges of the open bamboo drawer.','Fondo y bordes interiores del cajón de bambú abierto.')],
+    ['phone',t('A close look at the two slots and the ledge on the phone stand.','Detalle de las dos ranuras y el apoyo del soporte para teléfono.')],
     ['grain',t('Bamboo drawer with a semicircular finger pull.','Detalle de la abertura semicircular del cajón.')]
    ],
    features:[
@@ -74,7 +76,7 @@ export function catalog(t){
    lead:t('A bamboo stand for phones and tablets. Route cables on either side.','Teléfonos y tabletas en orden, con espacio para tus cables a ambos lados.'),
    desc:t('Five slots step up from front to back so each device has its own space. Route your own cables underneath. The stand has no built-in charger.','Cinco espacios escalonados separan los dispositivos. Los cables pasan por debajo del soporte. No incluye cargador ni electrónica.'),
    search:'tablet tablets tabletas ipad smartphone devices dock stand phone mobile cables bamboo bambú moviles teléfonos dispositivos celulares soporte organizador 5 cinco five',
-   alt:t('Stepped bamboo device stand with five slots on a light wood desk.','Soporte escalonado de bambú con cinco espacios en un escritorio claro.'),
+   alt:t('A tablet and phone resting in two of the five slots on the stepped bamboo stand.','Una tableta y un teléfono ocupan dos de los cinco espacios del soporte escalonado de bambú.'),
    gallery:[
     ['rack',t('Six bamboo panels form five spaces for devices.','Seis paneles de bambú forman cinco espacios para dispositivos.')],
     ['profile',t('Front lip and stepped dividers of the bamboo stand.','Frente y separadores escalonados del soporte de bambú.')],

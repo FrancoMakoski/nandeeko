@@ -342,7 +342,7 @@
    pos=(idx+thumbs.length)%thumbs.length;
    const sel=thumbs[pos];
    thumbs.forEach(x=>x.removeAttribute('aria-current'));sel.setAttribute('aria-current','true');
-   photo.removeAttribute('srcset');photo.src=sel.href;
+   photo.srcset=sel.dataset.srcset||'';photo.src=sel.href;
    photo.alt=sel.getAttribute('aria-label').replace(/^\d+\.\s*/,'');
    photo.classList.remove('switch-shot');void photo.offsetWidth;photo.classList.add('switch-shot');
    one('#gallery-note').textContent=(pos+1)+' / '+thumbs.length+' · '+photo.alt;

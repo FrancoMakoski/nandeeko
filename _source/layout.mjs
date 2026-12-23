@@ -10,10 +10,16 @@ export function context(id,locale){
  const link=(key,hash='')=>(key===id&&hash?'':prefix+paths[key][Number(es)])+hash;
  const url=(key,other=es)=>origin+'/'+paths[key][Number(other)].replace(/index\.html$/,'');
  const a=(key,txt,cls='',hash='')=>`<a href="${link(key,hash)}" class="${cls}">${txt}</a>`;
+ const imageSet=key=>{
+  const src=prefix+'assets/media/'+key;
+  const wide=key==='office'?2400:['writing','small','screen','before','after'].includes(key)?1920:['organizer','open','left','pencils','inside','phone','grain'].includes(key)?2048:1440;
+  return [src+'-sm.webp 660w',...(wide>1440?[src+'-md.webp 1180w']:[]),src+'.webp '+wide+'w'].join(', ');
+ };
  const img=(key,alt,props='',sizes='(max-width: 720px) 94vw, 46vw',now=false)=>{
   const src=prefix+'assets/media/'+key;
-  const ratio=['writing','small','screen','before','after','walnut','evening'].includes(key)?[1,1]:['setup','office'].includes(key)?[16,9]:[5,4];
-  return `<img ${props} src="${src}.webp" ${key==='setup'?'':`srcset="${src}-sm.webp 660w, ${src}.webp ${['writing','small','screen','before','after'].includes(key)?1254:1440}w" sizes="${sizes}"`} width="${ratio[0]*100}" height="${ratio[1]*100}" alt="${escape(alt)}" ${now?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`;
+  const square=['writing','small','screen','walnut','evening'].includes(key);
+  const ratio=square?[1,1]:['setup','office'].includes(key)?[16,9]:[5,4];
+  return `<img ${props} src="${src}.webp" ${key==='setup'?'':`srcset="${imageSet(key)}" sizes="${sizes}"`} width="${ratio[0]*100}" height="${ratio[1]*100}" alt="${escape(alt)}" ${now?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`;
  };
  const live=t('Available now','Disponible'),soon=t('In development','En desarrollo');
  const dollars=t('$'+price.amount,'US$'+price.amount.replace('.',','));
@@ -134,5 +140,5 @@ export function context(id,locale){
     <button data-action="bottom" aria-pressed="false">${t('Bottom drawer','Cajón inferior')}</button>
     <button data-action="swap" aria-pressed="false">${t('Switch sides','Cambiar de lado')}</button>
    </div></div></dialog>`;
- return {id,es,locale,c,p,t,link,url,prefix,a,img,live,soon,dollars,buy,brand,savedBtn,label,close,navLinks,menuLinks,header,dialogs,footer,navi,card,film,model,rotate,turntable,manual,vid,mediaDialogs,help,contact,browse};
+ return {id,es,locale,c,p,t,link,url,prefix,a,img,imageSet,live,soon,dollars,buy,brand,savedBtn,label,close,navLinks,menuLinks,header,dialogs,footer,navi,card,film,model,rotate,turntable,manual,vid,mediaDialogs,help,contact,browse};
 }

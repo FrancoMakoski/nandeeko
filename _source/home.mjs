@@ -4,10 +4,10 @@ import {escape} from './layout.mjs';
 export const crop=(x,prefix,first=true)=>{
  const root=prefix+'assets/media/'+x.scene;
  return `<picture class="panorama">
-  <source type="image/avif" media="(max-width: 700px)" srcset="${root}-tall-sm.avif 680w, ${root}-tall.avif 1024w" sizes="100vw">
-  <source media="(max-width: 700px)" srcset="${root}-tall-sm.webp 680w, ${root}-tall.webp 1024w" sizes="100vw">
-  <source type="image/avif" srcset="${root}-sm.avif 1280w, ${root}.avif 1920w" sizes="100vw">
-  <img src="${root}.webp" srcset="${root}-sm.webp 1280w, ${root}.webp 1920w" sizes="100vw" width="1920" height="817" alt="${escape(x.alt)}" ${first?'fetchpriority="high"':'loading="lazy" decoding="async" fetchpriority="low"'}>
+  <source type="image/avif" media="(max-width: 700px)" srcset="${root}-tall-sm.avif 680w, ${root}-tall.avif 1024w, ${root}-tall-xl.avif 1440w" sizes="100vw">
+  <source media="(max-width: 700px)" srcset="${root}-tall-sm.webp 680w, ${root}-tall.webp 1024w, ${root}-tall-xl.webp 1440w" sizes="100vw">
+  <source type="image/avif" srcset="${root}-sm.avif 1280w, ${root}.avif 1920w, ${root}-xl.avif 2880w" sizes="100vw">
+  <img src="${root}.webp" srcset="${root}-sm.webp 1280w, ${root}.webp 1920w, ${root}-xl.webp 2880w" sizes="100vw" width="1920" height="817" alt="${escape(x.alt)}" ${first?'fetchpriority="high"':'loading="lazy" decoding="async" fetchpriority="low"'}>
  </picture>`;
 };
 export function home(ctx){
@@ -52,8 +52,8 @@ export function home(ctx){
   </section>
   <section class="workspace wrap" aria-labelledby="workspace-title" data-reveal>
     <div class="compare" style="--pos:42%">
-     ${img('after',t('A clear desktop with pens and notebooks put away.','Un escritorio con los bolígrafos y cuadernos ordenados.'))}
-     <div class="before-pic">${img('before',t('The same desk with stationery spread across the surface.','El mismo escritorio con útiles repartidos por toda la mesa.'))}</div>
+     ${img('after',t('An open workspace with pens in the holders and a phone on its stand.','Un escritorio despejado, con los lápices en sus vasos y el teléfono en el soporte.'))}
+     <div class="before-pic">${img('before',t('The same desk with a phone, pencils and a cable spread out.','El mismo escritorio con un teléfono, lápices y un cable sobre la mesa.'))}</div>
      <span class="before-label">${t('Before','Antes')}</span><span class="after-label">${t('After','Después')}</span>
      <div class="handle js">${i('slide',23)}</div>
      <input class="js" type="range" min="0" max="100" value="42" aria-label="${t('Compare before and after','Comparar antes y después')}">

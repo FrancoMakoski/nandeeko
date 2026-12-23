@@ -60,7 +60,7 @@ function information(ctx){
   :`<ul><li>${t('Five spaces between graduated bamboo dividers','Cinco espacios entre paneles escalonados de bambú')}</li><li>${t('Openings on both sides for your own cables','Salidas a ambos lados para tus propios cables')}</li><li>${t('No electronics or built-in charging','Sin electrónica ni carga integrada')}</li></ul><p>${t('Devices and cables shown for illustration. Final fit is still being evaluated.','Los cables y dispositivos se muestran a modo de ejemplo. Aún se están evaluando los tamaños compatibles.')}</p>`,true)+
   accordion(t('When will it be available?','¿Cuándo estará disponible?'),`<p>${t('We’re working on this design. There is no confirmed release date or price, and we are not taking preorders.','Estamos trabajando en este diseño. Todavía no hay precio ni fecha de lanzamiento confirmados y no aceptamos reservas.')}</p>`);
 }
-function gallery({t,p,img,prefix,close,model,rotate}){
+function gallery({t,p,img,imageSet,prefix,close,model,rotate}){
  const controls=`<button type="button" class="round prev js" data-gallery-step="-1" aria-label="${t('Previous photo','Foto anterior')}">${i('back',20)}</button>
    <button type="button" class="round next js" data-gallery-step="1" aria-label="${t('Next photo','Foto siguiente')}">${i('arrow',20)}</button>`;
  return `<div id="gallery" aria-label="${t('Product photos','Fotos del producto')}" role="region">
@@ -69,7 +69,7 @@ function gallery({t,p,img,prefix,close,model,rotate}){
     <button class="zoom-opener icon-btn js" type="button" data-open="zoom" aria-label="${t('Enlarge photo','Ampliar foto')}">${i('expand',19)}</button>
     ${controls}${p.live?model:rotate(p)}
    </div>
-   <div class="thumbs">${p.gallery.map(([k,desc],idx)=>`<a href="${prefix}assets/media/${k}.webp" data-thumb="${idx}" aria-label="${idx+1}. ${escape(desc)}" ${idx?'':'aria-current="true"'}><img alt="" src="${prefix}assets/media/${k}-sm.webp" width="100" height="80"></a>`).join('')}</div>
+   <div class="thumbs">${p.gallery.map(([k,desc],idx)=>`<a href="${prefix}assets/media/${k}.webp" data-thumb="${idx}" data-srcset="${imageSet(k)}" aria-label="${idx+1}. ${escape(desc)}" ${idx?'':'aria-current="true"'}><img alt="" src="${prefix}assets/media/${k}-sm.webp" width="100" height="80"></a>`).join('')}</div>
    <p role="status" class="sr" id="gallery-note"></p>
    <dialog id="zoom" class="zoom" aria-label="${t('Enlarged product images','Imágenes ampliadas')}">${close}<div class="zoom-frame"><img alt="" id="zoom-image"></div>${controls}<span class="zoom-count" aria-live="polite"></span></dialog>
  </div>`;

@@ -4382,6 +4382,11 @@ void main() {
     shade *= 1.0 - hollow * .77 * smoothstep(.0,.68,1.00-vPart.y);`:`float inset = max(0., .777 - vDepth);
     float interior = 1.0 - smoothstep(1.14,1.167,abs(vPart.x));
     interior *= smoothstep(.061,.083,vPart.y) * (1.0-smoothstep(1.245,1.270,vPart.y));
+    ${Ze?`interior *= smoothstep(-.70,-.65,vPart.z);
+    // Sombra de contacto en el encuentro del panel con el marco de 6 mm.
+    float border = min(1.184 - abs(vPart.x), min(1.254 - vPart.y, vPart.y - .076));
+    float rear = (1.0-smoothstep(.002,.008,abs(vPart.z+.715))) * smoothstep(-.002,.002,border);
+    shade *= 1.0 - rear * .32 * exp(-36.0*max(0.,border));`:""}
     shade *= mix(1.,.083+.917*exp(-9.8*inset),interior);
     ${et?`float under = max(0.,${ne==="Top"?"1.24":".61"}-vPart.y);
       float tray = (1.0-smoothstep(1.059,1.083,abs(vPart.x))) * (1.0-smoothstep(.686,.707,vPart.z)) * smoothstep(-.539,-.517,vPart.z);

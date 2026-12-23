@@ -1,10 +1,12 @@
 import {icon as i} from './icons.mjs';
-import {support,storefront} from './catalog.mjs';
+import {support} from './catalog.mjs';
 import {accordion} from './products.mjs';
 
 export function ideas(ctx){
  const {t,c,a,img,navi,link,live,soon,dollars}=ctx;
  const title=t('Desk ideas','Ideas para tu escritorio');
+ // Solo se señalan los productos que aparecen en la imagen del escritorio.
+ const pictured=['headphones','rack','organizer'].map(id=>c.find(item=>item.id===id));
  const uses=[
   ['writing',t('Keep the writing side clear','Deja espacio para escribir'),t('Put the drawer unit in the back corner of your desk. Attach both pen holders on the side closest to your writing hand, then give your open notebook the space in front of you.','Coloca la cajonera en una esquina del fondo. Fija los dos portalápices del lado de tu mano dominante y reserva el frente para abrir el cuaderno.')],
   ['screen',t('Give the screen some space','Despeja el espacio frente a la pantalla'),t('Leave the area between your keyboard and monitor free. Move small cables into a drawer and set the phone stand to one side so a notification won’t cover what you’re reading.','Despeja el área entre el teclado y el monitor. Guarda los cables pequeños en un cajón y coloca el teléfono a un lado para que no tape lo que estás leyendo.')],
@@ -15,11 +17,16 @@ export function ideas(ctx){
    <p>${t('Explore the pieces in this workspace. The headphone and device stands are design previews.','Explora las piezas de este escritorio. Los soportes para auriculares y dispositivos siguen en desarrollo.')}</p>
   </div>
   <div class="lookbook">
-   ${img('office',t('A bright home office with bamboo storage, headphones and a laptop on an oak desk.','Escritorio de roble iluminado con un organizador de bambú, auriculares y una computadora.'),'','94vw',true)}
-   ${c.map((x,j)=>`<div class="hotspot js spot-${x.id}"><button type="button" class="hot-target" aria-label="${x.name}" aria-controls="spot-${j}" aria-expanded="false">${i('plus',18)}</button>
+   ${img('office',t('AirPods Max on the walnut stand, a tablet in the bamboo rack and a charging phone next to the desk organizer.','AirPods Max en el soporte de nogal, una tableta en el soporte de bambú y el teléfono cargando junto al organizador.'),'','94vw',true)}
+   ${pictured.map((x,j)=>`<div class="hotspot js spot-${x.id}"><button type="button" class="hot-target" aria-label="${x.name}" aria-controls="spot-${j}" aria-expanded="false">${i('plus',18)}</button>
     <a class="hot-info" href="${link(x.id)}" id="spot-${j}"><span><strong>${x.name}</strong><small>${x.live?`<span class="available-label">${live}</span>`:soon}</small></span>${i('arrow',18)}</a></div>`).join('')}
   </div>
-  <div class="lookbook-list">${[c[1],c[2],c[0]].map(x=>a(x.id,`${img(x.id,'','','90px')}<span>${x.name}<small>${x.live?`<span class="available-label">${live}</span>`:soon}</small></span>${i('next',16)}`,'idea-link')).join('')}</div>
+  <div class="lookbook-list">${pictured.map(x=>a(x.id,`${img(x.id,'','','90px')}<span>${x.name}<small>${x.live?`<span class="available-label">${live}</span>`:soon}</small></span>${i('next',16)}`,'idea-link')).join('')}</div>
+  <details class="scene-credit">
+   <summary>${t('Scene credits','Créditos de la escena')}${i('down',16)}</summary>
+   <p>${t('Headphones and devices are shown for scale and are not included.','Los auriculares y dispositivos sirven de referencia para apreciar el tamaño y no se incluyen.')} ${t('The','El modelo')} <a href="https://sketchfab.com/3d-models/airpod-max-c8e1ae5e992844fc82bcf9be3038c7cf" rel="external noopener noreferrer">Airpod MAX</a> ${t('model by','de')} nuokenuoke (lyf890428) ${t('is licensed under','se distribuye bajo la licencia')} <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer">CC BY 4.0</a>. ${t('We adjusted the scale, headband fit and materials.','Adaptamos la escala, el apoyo de la diadema y los materiales.')}</p>
+   <p>${t('The phone and laptop show','En las pantallas del teléfono y del portátil se ve')} <em>Yosemite</em>, ${t('photographed by Nils Rasmusson on Unsplash.','una fotografía de Nils Rasmusson publicada en Unsplash.')}</p>
+  </details>
   <section class="feature-list" data-reveal><h2>${t('Three ways to make space','Tres maneras de ganar espacio')}</h2>
    <div class="cards">${uses.map(([key,name,detail])=>`<article class="feature idea">${img(key,name,'','(max-width:680px) 94vw,31vw')}<h3>${name}</h3><p>${detail}</p></article>`).join('')}</div>
    <div class="center-action">${a('organizer',t('Explore the organizer','Ver el organizador')+i('arrow',18),'btn')}</div>
@@ -54,7 +61,7 @@ export function story(ctx){
 }
 
 export function helpPage(ctx){
- const {t,a,navi,vid,manual,buy}=ctx;
+ const {t,c,a,navi,vid,manual,buy}=ctx;
  const steps=[
   [t('Open both drawers','Abre los dos cajones'),t('Take the two pen holders out of the bottom drawer. Look in the top drawer for the back panel, base and spare stickers.','En el cajón inferior están los dos portalápices. Busca el respaldo, la base y los adhesivos de repuesto en el superior.')],
   [t('Attach the pen holders','Coloca los portalápices'),t('Set the holders against either side of the drawer unit, with the bottom edges aligned. The magnets hold them in place. Pull straight away to move them.','Apoya los portalápices contra el costado que prefieras y alinea los bordes inferiores. Los imanes los mantienen sujetos. Tira hacia afuera para cambiarlos de lugar.')],
@@ -63,7 +70,7 @@ export function helpPage(ctx){
  const faqs=[
   [t('What are the round stickers for?','¿Para qué sirven los adhesivos redondos?'),t('They’re spare covers for exposed magnets inside the drawer unit or pen holders. You don’t need them to attach the holders.','Son repuestos para cubrir imanes expuestos en el interior de la cajonera o de los portalápices. Los portalápices se sujetan con imanes.')],
   [t('How big is the organizer?','¿Cuánto mide el organizador?'),t('The drawer unit is about 9.6 in wide, 6.1 in deep and 5.2 in tall. Allow extra space for the holders and phone stand.','La cajonera mide aproximadamente 24,5 cm de ancho, 15,5 cm de fondo y 13,3 cm de alto. Deja espacio adicional para los portalápices y el soporte.')+' '+a('organizer',t('View dimensions','Ver medidas'),'inline-link','#dimensions')],
-  [t('Where can I buy NANDEEKO products?','¿Dónde puedo comprar productos NANDEEKO?'),t('The bamboo desk organizer is available through Amazon US. The headphone and device stands are concepts. We have no release dates or preorders for them.','El organizador de escritorio se vende en Amazon EE. UU. Los soportes para auriculares y dispositivos son conceptos que todavía no tienen fecha de venta ni reservas.')+` <a class="inline-link" target="_blank" rel="noopener noreferrer" href="${storefront}">${t('Visit Amazon','Ir a Amazon')} ${i('external',14)}</a>`],
+  [t('Where can I buy NANDEEKO products?','¿Dónde puedo comprar productos NANDEEKO?'),t('Our bamboo desk organizer is available on Amazon US. The other designs are still in development.','El organizador de escritorio de bambú está disponible en Amazon EE. UU. Los demás diseños siguen en desarrollo.')+' '+buy(c.find(x=>x.id==='organizer'),'inline-link')],
   [t('How do I track or return an order?','¿Cómo hago el seguimiento o la devolución?'),t('Open Your Orders on Amazon, select your NANDEEKO order and review the delivery or return options shown for that purchase.','Abre Mis pedidos en Amazon, selecciona tu pedido de NANDEEKO y consulta las opciones de entrega o devolución disponibles para esa compra.')+` <a class="inline-link" target="_blank" rel="noopener noreferrer" href="https://www.amazon.com/gp/your-account/order-history">${t('Your Orders','Mis pedidos')} ${i('external',14)}</a>`]
  ];
  return `<div class="wrap">${navi(t('Support','Ayuda'))}
@@ -94,6 +101,7 @@ export function privacy({t,a,navi}){
   <h2>${t('Saved products','Favoritos')}</h2><p>${t('When you tap a heart, your browser stores the product identifier on your device. Remove it by tapping the heart again or clear site data in your browser. The list is not sent to NANDEEKO.','Al tocar un corazón, el navegador guarda el identificador de ese producto en tu dispositivo. Para eliminarlo, vuelve a tocarlo o borra los datos del sitio en el navegador. La lista no se envía a NANDEEKO.')}</p>
   <h2>${t('Site delivery','Funcionamiento del sitio')}</h2><p>${t('GitHub Pages hosts this site and may process connection data, including IP addresses. Search runs in your browser. This catalog uses no advertising pixels or analytics cookies.','GitHub Pages aloja el sitio y puede procesar datos de conexión, como direcciones IP. La búsqueda funciona en tu navegador. Este catálogo no usa píxeles publicitarios ni cookies de analítica.')}</p>
   <p><a class="inline-link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">${t('GitHub privacy statement','Privacidad de GitHub')} ${i('external',15)}</a></p>
+  <h2>${t('Links to Amazon','Enlaces a Amazon')}</h2><p>${t('Each shopping link contains a code for its location and language. When you follow a link, Amazon Attribution uses that code to report clicks and purchases to NANDEEKO in aggregate. The code is the same for everyone who uses that button.','Cada enlace de compra incluye un código que identifica su ubicación e idioma. Al seguir el enlace, Amazon Attribution usa ese código para informar a NANDEEKO de los clics y las compras de forma agregada. El código es el mismo para todas las personas que usan ese botón.')}</p>
   <h2>${t('Orders and email','Pedidos y correo')}</h2><p>${t('Amazon handles orders and payment on its own site, under its own privacy notice. Email links open your email app. If you send a message, the team receives your address and what you choose to share to help with your request.','Amazon gestiona los pedidos y el pago en su sitio y aplica su propio aviso de privacidad. Los enlaces de correo abren tu aplicación de correo. Si envías un mensaje, recibimos tu dirección y el contenido que decidas compartir para atender la consulta.')}</p>
   <a class="underline-link" href="mailto:${support}">${support} ${i('external',16)}</a></article></div>`;
 }

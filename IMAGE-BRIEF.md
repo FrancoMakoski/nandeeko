@@ -6,10 +6,11 @@ La colección combina el logotipo original en negro, papel marfil, verde oscuro 
 
 | Zona | Tratamiento |
 |---|---|
-| Portada | Una escena horizontal 2,35 a 1 y otra vertical 2 a 3 por producto. Dejar libre la zona de lectura a la izquierda o arriba. |
-| Colección | Vista completa con fondo de estudio claro. La segunda imagen muestra un detalle o una pieza en uso. |
+| Portada | Una escena horizontal 2,35 a 1 y otra vertical 2 a 3 por producto. Dejar libre la zona de lectura a la izquierda o arriba y el producto despejado. El cambio de escena es manual, sin flechas, contador ni etiquetas sobre el producto. |
+| Colección | Vista completa con fondo de estudio claro. La segunda imagen muestra un detalle o una pieza en uso. Reservar un margen superior para el estado y los favoritos, especialmente en la vista de cuatro columnas. |
 | Ficha | Mostrar la configuración, los materiales y los accesorios incluidos. Identificar con claridad cada prototipo. |
-| Inspiración | Las etiquetas de producto son enlaces nativos superpuestos a la escena. El listado de la misma sección ofrece otra vía para navegar. |
+| Antes y después | Las dos imágenes se renderizan con la misma cámara en proporción 5 a 4. A la derecha, el cable de carga llega por la ranura del soporte. Conservar visible esta zona en el encuadre móvil. |
+| Ideas | El escritorio se muestra en formato 16 a 9. Los tres botones abren enlaces a las fichas. El listado que sigue a la imagen permite llegar a las mismas fichas sin usar los botones. |
 | Imágenes sociales | JPEG de 1200 por 630 píxeles con el producto principal visible. |
 
 ## Entregables
@@ -21,3 +22,9 @@ La colección combina el logotipo original en negro, papel marfil, verde oscuro 
 - No incorporar textos en los fondos de portada. Los textos se traducen en las plantillas y son accesibles desde el navegador.
 
 Los recursos anteriores se conservan como archivo del repositorio y quedan fuera de la navegación.
+
+## Créditos de las escenas de escritorio
+
+- En la foto de Ideas, [Airpod MAX](https://sketchfab.com/3d-models/airpod-max-c8e1ae5e992844fc82bcf9be3038c7cf) de nuokenuoke (lyf890428), bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Se ajustaron la escala, la posición, el apoyo de la diadema y los materiales. La imagen se entrega con los créditos en las dos versiones de la página.
+- El teléfono y el portátil muestran [Yosemite, de Nils Rasmusson](https://unsplash.com/photos/a-view-of-a-valley-with-mountains-and-trees-jVpIG7a-6JU), en distintas proporciones. La hora y el indicador de carga forman parte de la pantalla del teléfono.
+- Los objetos que ambientan la escena se integran en los renders. El teléfono, el portátil y los útiles provienen de BlenderKit, la planta del comparador de Poly Haven y los conectores y el cordón de Grab3D. No se distribuyen las bibliotecas 3D.

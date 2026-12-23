@@ -7,12 +7,12 @@ export const crop=(x,prefix,first=true)=>{
   <source type="image/avif" media="(max-width: 700px)" srcset="${root}-tall-sm.avif 680w, ${root}-tall.avif 1024w, ${root}-tall-xl.avif 1440w" sizes="100vw">
   <source media="(max-width: 700px)" srcset="${root}-tall-sm.webp 680w, ${root}-tall.webp 1024w, ${root}-tall-xl.webp 1440w" sizes="100vw">
   <source type="image/avif" srcset="${root}-sm.avif 1280w, ${root}.avif 1920w, ${root}-xl.avif 2880w" sizes="100vw">
-  <img src="${root}.webp" srcset="${root}-sm.webp 1280w, ${root}.webp 1920w, ${root}-xl.webp 2880w" sizes="100vw" width="1920" height="817" alt="${escape(x.alt)}" ${first?'fetchpriority="high"':'loading="lazy" decoding="async" fetchpriority="low"'}>
+  <img draggable="false" src="${root}.webp" srcset="${root}-sm.webp 1280w, ${root}.webp 1920w, ${root}-xl.webp 2880w" sizes="100vw" width="1920" height="817" alt="${escape(x.alt)}" ${first?'fetchpriority="high"':'loading="lazy" decoding="async" fetchpriority="low"'}>
  </picture>`;
 };
 export function home(ctx){
- const {t,c,prefix,model,rotate,film,card,a,link,live,soon,dollars,img}=ctx;
- const slides=c.map((x,idx)=>`<div class="slide ${x.id}" data-slide="${idx}" aria-roledescription="${t('slide','diapositiva')}" aria-label="${idx+1} / 3" role="group" ${idx?'hidden inert':''}>
+ const {t,c,prefix,model,rotate,film,card,a,live,soon,img}=ctx;
+ const slides=c.map((x,idx)=>`<div class="slide ${x.id}" data-slide="${idx}" aria-roledescription="${t('slide','diapositiva')}" aria-label="${escape(x.name)}" role="group" ${idx?'hidden inert':''}>
    ${crop(x,prefix,idx===0)}
    <div class="hero-copy wrap">
     <div class="hero-titles">
@@ -22,20 +22,12 @@ export function home(ctx){
      <div class="actions">${a(x.id,(idx?t('Preview design','Ver diseño'):t('Shop the organizer','Ver organizador'))+i('arrow',20),'btn')}${idx?'':film}</div>
     </div>
    </div>
-   <div class="hotspot js">
-    <button class="hot-target" type="button" aria-expanded="false" aria-label="${t('Quick look','Vista rápida')} · ${x.name}" aria-controls="tag-${idx}">${i('plus',18)}</button>
-    <a class="hot-info" id="tag-${idx}" href="${link(x.id)}"><span><strong>${x.name}</strong><small>${idx?soon:`<span data-price>${dollars}</span>`}</small></span>${i('arrow',18)}</a>
-   </div>
    ${idx?rotate(x):model}
   </div>`).join('');
  return `<h1 class="sr">${t('NANDEEKO desk organizers and accessories','Organizadores y accesorios de escritorio NANDEEKO')}</h1>
-  <section aria-label="${t('Featured designs','Diseños destacados')}" aria-roledescription="${t('carousel','carrusel')}" class="hero" data-carousel>
+  <section aria-label="${t('Featured designs','Diseños destacados')}" aria-roledescription="${t('carousel','carrusel')}" class="hero" data-carousel aria-describedby="slide-hint" aria-keyshortcuts="ArrowLeft ArrowRight">
+   <span class="sr js" id="slide-hint">${t('Use the left and right arrow keys to explore the designs.','Usa las flechas del teclado para recorrer los diseños.')}</span>
    <div class="slides">${slides}</div>
-   <div class="hero-tools js">
-    <button type="button" class="round" data-step="-1" aria-label="${t('Previous design','Diseño anterior')}">${i('back',20)}</button>
-    <button type="button" class="round" data-step="1" aria-label="${t('Next design','Siguiente diseño')}">${i('arrow',20)}</button>
-    <span class="meter" aria-hidden="true"><span class="index">01</span><span class="line"><span></span></span>03</span>
-   </div>
    <span role="status" class="sr" data-announce></span>
   </section>
   <section class="collection wrap" id="products" aria-labelledby="products-heading">
@@ -50,10 +42,10 @@ export function home(ctx){
    <div class="cards">${c.map(card).join('')}</div>
    <span class="sr" role="status" id="filtered"></span>
   </section>
-  <section class="workspace wrap" aria-labelledby="workspace-title" data-reveal>
+  <section id="workspace" class="workspace wrap" aria-labelledby="workspace-title" data-reveal>
     <div class="compare" style="--pos:42%">
-     ${img('after',t('An open workspace with pens in the holders and a phone on its stand.','Un escritorio despejado, con los lápices en sus vasos y el teléfono en el soporte.'))}
-     <div class="before-pic">${img('before',t('The same desk with a phone, pencils and a cable spread out.','El mismo escritorio con un teléfono, lápices y un cable sobre la mesa.'))}</div>
+     ${img('after',t('Pens in the bamboo holders. A charging cable runs up through the stand to the bottom of the phone.','Lápices en los portalápices de bambú. El cable de carga pasa por la abertura del soporte y se conecta al teléfono por debajo.'))}
+     <div class="before-pic">${img('before',t('The same desk with loose pens and pencils around a phone charging next to a laptop.','El mismo escritorio con los útiles sueltos y el teléfono cargando sobre la mesa junto al portátil.'))}</div>
      <span class="before-label">${t('Before','Antes')}</span><span class="after-label">${t('After','Después')}</span>
      <div class="handle js">${i('slide',23)}</div>
      <input class="js" type="range" min="0" max="100" value="42" aria-label="${t('Compare before and after','Comparar antes y después')}">
@@ -61,7 +53,7 @@ export function home(ctx){
     <div class="editorial">
      <div class="eyebrow"><span></span>${t('Desk ideas','Inspiración')}</div>
      <h2 id="workspace-title">${t('Make room <br>for <em>your work.</em>','Más espacio <br>para <em>crear.</em>')}</h2>
-     <p>${t('Start with what you use every day. Put the pens on your writing side, give cables a drawer and leave the middle of the desk open.','Empieza por lo que usas a diario. Pon los lápices del lado con el que escribes, guarda los cables en un cajón y deja libre el centro del escritorio.')}</p>
+     <p>${t('Keep your pens within reach and run your charging cable through the phone stand. That leaves the middle of the desk free for your notebook.','Deja los lápices a mano y pasa el cable de carga por la abertura del soporte. Así queda espacio en el centro para abrir el cuaderno.')}</p>
      ${a('ideas',t('Explore desk ideas','Ver ideas para tu escritorio')+i('arrow',19),'underline-link')}
     </div>
   </section>

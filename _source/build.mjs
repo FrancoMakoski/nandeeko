@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {context,escape} from './layout.mjs';
+import {checkAmazonButtons} from './amazon.mjs';
 import {origin,paths,support,storefront,price} from './catalog.mjs';
 import {home} from './home.mjs';
 import {product} from './products.mjs';
@@ -81,8 +82,8 @@ function render(id,locale){
  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
  <meta name="twitter:card" content="summary_large_image">
  <link rel="icon" type="image/png" sizes="32x32" href="${prefix}assets/favicon-32x32.png">
- <link rel="stylesheet" href="${prefix}styles.css?v=26.12.2">
- <script src="${prefix}script.js?v=26.12.2" defer></script>
+ <link rel="stylesheet" href="${prefix}${versioned('styles.css')}">
+ <script src="${prefix}${versioned('script.js')}" defer></script>
  <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
  <noscript><style>.js,[data-price]{display:none!important}.before-pic,.before-label,.after-label{display:none}</style></noscript>
 </head>
@@ -99,7 +100,11 @@ function render(id,locale){
 }
 const entries=[];
 for(const [id,pair] of Object.entries(paths)){
- pair.forEach((f,j)=>write(f,render(id,j?'es':'en')));
+ pair.forEach((f,j)=>{
+  const locale=j?'es':'en',html=render(id,locale);
+  checkAmazonButtons(html,id,locale);
+  write(f,html);
+ });
  const urls=pair.map(x=>origin+'/'+x.replace(/index\.html$/,''));
  for(const u of urls)entries.push(` <url><loc>${u}</loc><xhtml:link rel="alternate" hreflang="en" href="${urls[0]}"/><xhtml:link rel="alternate" hreflang="es" href="${urls[1]}"/></url>`);
 }

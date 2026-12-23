@@ -5,12 +5,12 @@
  const all=(sel,root=document)=>Array.from(root.querySelectorAll(sel));
  const es=document.documentElement.lang==='es';
  const t=(en,esText)=>es?esText:en;
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const reducedMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const head=one('.mast');
  function bar(){head.classList.toggle('raised',window.scrollY>5)}
  bar();window.addEventListener('scroll',bar,{passive:true});
  window.addEventListener('pageshow',bar);
- if('IntersectionObserver' in window&&!reduced.matches){
+ if('IntersectionObserver' in window&&!reducedMotion()){
   const reveal=new IntersectionObserver(entries=>{
    for(const e of entries)if(e.isIntersecting){
     e.target.classList.add('seen');
@@ -287,24 +287,37 @@
   const slides=all('[data-slide]',hero);
   let current=0,timer;
   function changeStep(step){
-   hideTags();clearTimeout(timer);
-   const from=slides[current];
+   clearTimeout(timer);
+   const from=slides[current],focusInside=from.contains(document.activeElement);
    current=(current+step+slides.length)%slides.length;
-   const to=slides[current];
+   const to=slides[current],photo=one('.panorama img',to);
+   // La siguiente toma se pide al cambiar de diseño, sin descargar el carrusel al entrar.
+   photo.fetchPriority='high';
+   photo.loading='eager';
    slides.forEach(s=>{
     s.classList.remove('leaving','active');
     s.inert=s!==to;s.hidden=s!==from&&s!==to;
    });
    from.classList.add('leaving');
    to.classList.add('active');
-   if(reduced.matches)from.hidden=true;
+   if(reducedMotion())from.hidden=true;
    else timer=setTimeout(()=>{from.hidden=true;from.classList.remove('leaving')},580);
-   one('.meter .index',hero).textContent=String(current+1).padStart(2,'0');
-   one('.line span',hero).style.transform='translateX('+(100*current)+'%)';
-   one('[data-announce]',hero).textContent=(current+1)+' / '+slides.length+' · '+one('.hot-info strong',to).textContent+' · '+one('.eyebrow',to).textContent;
-   if(from.contains(document.activeElement))one('[data-step="1"]',hero).focus({preventScroll:true});
+   one('[data-announce]',hero).textContent=to.getAttribute('aria-label')+' · '+one('.eyebrow',to).textContent;
+   if(focusInside)one('.actions a',to).focus({preventScroll:true});
   }
-  all('[data-step]',hero).forEach(btn=>btn.addEventListener('click',()=>changeStep(Number(btn.dataset.step))));
+  // Arrastrar la imagen con el mouse sin interferir con los enlaces ni los gestos táctiles.
+  let drag=null;
+  hero.addEventListener('pointerdown',e=>{
+   if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('button,a'))return;
+   drag={x:e.clientX,y:e.clientY};
+   hero.setPointerCapture(e.pointerId);
+  });
+  hero.addEventListener('lostpointercapture',()=>{drag=null});
+  hero.addEventListener('pointerup',e=>{
+   if(!drag||e.pointerType!=='mouse')return;
+   const dx=drag.x-e.clientX,dy=drag.y-e.clientY;drag=null;
+   if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)changeStep(dx>0?1:-1);
+  });
   swipe(hero,changeStep);arrowKeys(hero,changeStep);
   const filters=all('[data-filter]'),cards=one('#products .cards');
   function filter(v){
@@ -318,13 +331,19 @@
   filters.forEach(btn=>btn.addEventListener('click',()=>filter(btn.dataset.filter)));
   all('a[href="#products"]').forEach(a=>a.addEventListener('click',()=>filter('all')));
   const compare=one('.compare'),slider=one('input',compare);
+  const before=one('.before-label',compare),after=one('.after-label',compare);
   const adjust=()=>{
+   const width=compare.clientWidth,available=width*slider.valueAsNumber/100;
+   const inset=window.matchMedia('(max-width:700px)').matches?13:20;
    compare.style.setProperty('--pos',slider.value+'%');
-   one('.before-label',compare).hidden=slider.value<17;
-   one('.after-label',compare).hidden=slider.value>83;
+   before.hidden=available<inset+80;
+   after.hidden=width-available<inset+96;
    slider.setAttribute('aria-valuetext',slider.value+t('% before, ','% antes, ')+(100-slider.value)+t('% after','% después'));
   };
-  slider.addEventListener('input',adjust);adjust();
+  slider.addEventListener('input',adjust);
+  if('ResizeObserver' in window)new ResizeObserver(adjust).observe(compare);
+  else window.addEventListener('resize',adjust);
+  adjust();
  }
  // Visor de la ficha con ampliación, teclado y gestos.
  const gallery=one('#gallery');

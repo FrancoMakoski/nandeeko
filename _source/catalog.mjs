@@ -8,6 +8,7 @@ export const footprint={cabinet:245,cups:47.7,stand:80,gap:20};
 export const paths={
  home:['index.html','es/index.html'],
  organizer:['bamboo-desk-organizer.html','es/organizador-de-escritorio.html'],
+ duo:['bamboo-drawers-and-file-sorter.html','es/cajonera-y-clasificador.html'],
  headphones:['walnut-headphone-stand.html','es/soporte-para-auriculares.html'],
  rack:['bamboo-device-stand.html','es/soporte-para-dispositivos.html'],
  ideas:['desk-ideas.html','es/ideas.html'],
@@ -19,6 +20,7 @@ export function catalog(t){
  return [
   {
    id:'organizer',live:true,scene:'daylight',social:'desk',
+   measures:[[t('Drawer unit','Cajonera'),footprint.cabinet,155,133]],
    name:t('Bamboo Desk Organizer','Organizador de escritorio'),
    type:t('Desk organization','Organización'),
    finish:t('Natural bamboo','Bambú natural'),
@@ -42,6 +44,34 @@ export function catalog(t){
     ['inside',t('Room for the little things','Espacio para lo pequeño'),t('Put the items you reach for first in the top drawer. Use the lower drawer for spare cords, sticky notes and small supplies.','Reserva el cajón superior para lo que usas a diario. En el inferior puedes guardar cables, notas adhesivas y otros accesorios.')],
     ['pencils',t('Left or right? You decide.','¿Izquierda o derecha? Tú eliges.'),t('The two pen holders attach magnetically to the side of the drawer unit. Move both to the hand you write with.','Los portalápices se sujetan a los costados con imanes. Coloca los dos del lado de tu mano dominante.')],
     ['phone',t('Two ways to see your screen','Dos ángulos para tu pantalla'),t('The stand is a separate piece. Use the lower slot for a more upright phone or the upper one for a more relaxed angle.','El soporte es independiente. La ranura inferior deja el teléfono más vertical y la superior lo inclina hacia atrás.')]
+   ]
+  },
+  {
+   id:'duo',live:false,scene:'paperwork',social:'paperwork',
+   name:t('Desk Drawers and File Sorter','Cajonera y clasificador'),
+   type:t('Paper organization','Organización de documentos'),
+   finish:t('Natural bamboo','Bambú natural'),
+   tag:t('In development','En desarrollo'),
+   head:t(['Paperwork,','sorted.'],['Papeles','en orden.']),
+   lead:t('A freestanding file sorter for your paperwork and two wide drawers for smaller supplies.','Un clasificador para tus documentos y dos cajones anchos para los útiles de escritorio.'),
+   desc:t('Keep folders upright and tuck pens and sticky notes into two wide drawers. The pieces stand on their own, so you can place them together or at opposite ends of your desk.','Guarda las carpetas en vertical y deja los lápices y las notas en los dos cajones. La cajonera y el clasificador son independientes. Puedes ponerlos juntos o en extremos opuestos del escritorio.'),
+   search:'bamboo bambú desk escritorio organizer organizador organización papeles papel archivos documentos cartas bandeja carpetas clasificador cajonera cajones drawers file sorter letters folders paper paperwork mail storage office oficina',
+   alt:t('A pair of bamboo drawers and a separate file sorter with folders on a sunlit desk.','Cajonera de bambú y clasificador con carpetas en un escritorio iluminado por el sol.'),
+   gallery:[
+    ['duo',t('Two wide bamboo drawers beside a freestanding file sorter.','Cajonera de bambú de dos cajones junto al clasificador independiente.')],
+    ['folders',t('Folders and a notebook in the sorter beside the open bottom drawer.','Carpetas y un cuaderno en el clasificador junto al cajón inferior abierto.')],
+    ['sorter',t('Four graduated bamboo panels fitted into two slotted feet.','Cuatro paneles escalonados de bambú encajados en dos bases ranuradas.')],
+    ['stationery',t('Pens, clips and a pad of notes inside the bottom drawer.','Bolígrafos, clips y un bloc de notas en el cajón inferior.')],
+    ['flatpack',t('The two feet and four panels of the unassembled sorter inside the lower drawer.','Las dos bases y los cuatro paneles del clasificador desmontado dentro del cajón inferior.')],
+    ['letterdesk',t('The two pieces side by side on an oak desk.','Las dos piezas juntas sobre un escritorio de roble.')]
+   ],
+   features:[
+    ['sorter',t('Three places for paperwork','Tres espacios para tus papeles'),t('Four panels step up from front to back. Keep the notes you need today in front and taller folders behind them.','Los cuatro paneles aumentan de altura hacia el fondo. Deja las notas de hoy delante y las carpetas más altas detrás.')],
+    ['flatpack',t('A sorter that packs away','Un clasificador desmontable'),t('The panels slide into two slotted feet. Take them apart and the six pieces fit inside the bottom drawer.','Los paneles encajan en las ranuras de dos bases. Al desmontar el clasificador, puedes guardar las seis piezas en el cajón inferior.')]
+   ],
+   measures:[
+    [t('Drawer unit','Cajonera'),330,190,160],
+    [t('File sorter','Clasificador'),286,150,146]
    ]
   },
   {

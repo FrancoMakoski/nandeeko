@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
-import {catalog,paths,price,storefront,origin,support} from './catalog.mjs';
+import {catalog,paths,price,origin,support} from './catalog.mjs';
+import {amazonLink} from './amazon.mjs';
 import {icon as i} from './icons.mjs';
 const vtt=code=>'data:text/vtt;charset=utf-8;base64,'+readFileSync(new URL('../assets/guides/setup-'+code+'.vtt',import.meta.url)).toString('base64');
 export const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -12,7 +13,7 @@ export function context(id,locale){
  const a=(key,txt,cls='',hash='')=>`<a href="${link(key,hash)}" class="${cls}">${txt}</a>`;
  const imageSet=key=>{
   const src=prefix+'assets/media/'+key;
-  const wide=key==='office'?2400:['writing','small','screen','before','after'].includes(key)?1920:['organizer','open','left','pencils','inside','phone','grain'].includes(key)?2048:1440;
+  const wide=key==='office'?2400:['writing','small','screen','before','after'].includes(key)?1920:['organizer','open','left','pencils','inside','phone','grain','duo','folders','sorter','stationery','flatpack','letterdesk'].includes(key)?2048:1440;
   return [src+'-sm.webp 660w',...(wide>1440?[src+'-md.webp 1180w']:[]),src+'.webp '+wide+'w'].join(', ');
  };
  const img=(key,alt,props='',sizes='(max-width: 720px) 94vw, 46vw',now=false)=>{
@@ -23,7 +24,10 @@ export function context(id,locale){
  };
  const live=t('Available now','Disponible'),soon=t('In development','En desarrollo');
  const dollars=t('$'+price.amount,'US$'+price.amount.replace('.',','));
- const buy=`<a href="${storefront}" class="btn buy" target="_blank" rel="noopener noreferrer">${t('Shop on Amazon','Comprar en Amazon')} ${i('external',18)}</a>`;
+ const buy=(item,cls='btn buy')=>{
+  const text=t('Shop on Amazon','Comprar en Amazon');
+  return `<a href="${escape(amazonLink(id,locale,item))}" class="${cls}" data-amazon="${item.id}" aria-label="${text} · ${escape(item.name)}" target="_blank" rel="noopener noreferrer">${text} ${i('external',cls==='btn buy'?18:15)}</a>`;
+ };
  const brand=`<a class="brand" href="${link('home')}" aria-label="NANDEEKO · ${t('Home','Inicio')}"><img width="1865" height="193" src="${prefix}assets/nandeeko-logo.png" alt="NANDEEKO"></a>`;
  const savedBtn=(x,cls='')=>`<button type="button" class="save icon-btn ${cls} js" data-save="${x.id}" data-title="${escape(x.name)}" aria-label="${t('Save','Guardar')} ${x.name}" aria-pressed="false">${i('heart',21)}</button>`;
  const label=x=>`<span class="status ${x.live?'live':''}">${x.live?live:soon}</span>`;
@@ -86,15 +90,18 @@ export function context(id,locale){
   <div class="foot-base"><span>© ${new Date().getFullYear()} NANDEEKO</span>${a('privacy',t('Privacy','Privacidad'))}<a href="#top" class="to-top">${t('Back to top','Volver arriba')} ${i('up',17)}</a></div>
  </div></footer>`;
  const navi=(txt)=>`<nav aria-label="${t('Breadcrumbs','Ubicación')}" class="crumbs">${a('home',t('Home','Inicio'))} ${i('next',13)} ${p?a('home',t('Collection','Colección'),'','#products')+i('next',13):''} <span aria-current="page">${txt}</span></nav>`;
+ const cardSizes=id==='home'?'(max-width: 459px) 91vw, (max-width: 860px) 45vw, 29vw':'(max-width: 700px) 90vw, 31vw';
  const card=(x)=>`<article class="card" data-availability="${x.live?'now':'next'}">
    <div class="card-media">
-    ${img(x.id,x.gallery[0][1],'class="still"','(max-width: 680px) 90vw, 31vw')}
-    ${img(x.gallery[1][0],'','class="hover-shot"','(max-width: 680px) 90vw, 31vw')}
+    ${img(x.id,x.gallery[0][1],'class="still"',cardSizes)}
+    ${img(x.gallery[1][0],'','class="hover-shot"',cardSizes)}
     ${label(x)}${savedBtn(x)}
    </div>
    <div class="card-info"><div><h3>${a(x.id,x.name,'card-link')}</h3><p>${x.finish}</p></div>
     ${x.live?`<span class="price" data-price>${dollars}</span>`:`<span class="forward">${i('arrow',21)}</span>`}
-   </div></article>`;
+   </div>
+   ${x.live?buy(x,'btn card-buy'):''}
+  </article>`;
  const film=`<button class="text-btn js" type="button" data-open="film"><span class="play">${i('play',16)}</span> ${t('Watch setup','Ver montaje')}</button>`;
  const model=`<button type="button" class="model-open js" data-open="model">${i('cube',19)}${t('View in 3D','Ver en 3D')}</button>`;
  const rotate=x=>`<button type="button" class="model-open js" data-open="spin" data-video="${prefix}assets/studio/${x.id}-360.mp4" data-product="${escape(x.name)}" data-still="${prefix}assets/media/${x.id}.webp" data-target="${link(x.id,'#gallery')}">${i('pan',20)}${t('View in 360°','Ver en 360°')}</button>`;

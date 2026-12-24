@@ -24,6 +24,8 @@
  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
  <link rel="stylesheet" href="../styles.css?v=83f9cc1bdc00">
  <script src="../script.js?v=0cab3db75914" defer></script>
+ <link rel="stylesheet" href="../assets/launch.css?v=625cf5d9d1cc">
+ <script src="../assets/launch.js?v=14473208c191" defer></script>
  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Cajonera y clasificador · En desarrollo | NANDEEKO","inLanguage":"es","url":"https://nandeeko.com/es/cajonera-y-clasificador.html","description":"Diseño en desarrollo. Guarda las carpetas en vertical y deja los lápices y las notas en los dos cajones. La cajonera y el clasificador son independientes. Puedes ponerlos juntos o en extremos opuestos del escritorio."}</script>
  <noscript><style>.js,[data-price]{display:none!important}.before-pic,.before-label,.after-label{display:none}</style></noscript>
 </head>
@@ -75,8 +77,37 @@
      <h1>Cajonera y clasificador</h1>
      <p class="finish"><span class="sample duo"></span>Bambú natural</p>
      <p class="desc">Guarda las carpetas en vertical y deja los lápices y las notas en los dos cajones. La cajonera y el clasificador son independientes. Puedes ponerlos juntos o en extremos opuestos del escritorio.</p>
-     <div class="prototype"><h2>Vista previa del diseño</h2><p>Este producto está en desarrollo y todavía no está a la venta. El diseño final puede cambiar.</p></div>
-  <div class="product-actions"><a href="../es/index.html#products" class="btn outline">Ver la colección<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><button type="button" class="save icon-btn  js" data-save="duo" data-title="Cajonera y clasificador" aria-label="Guardar Cajonera y clasificador" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20.5 4.9a5.6 5.6 0 0 0-7.9 0l-.6.7-.7-.7a5.6 5.6 0 0 0-7.9 7.9l8.6 8.3 8.5-8.3a5.6 5.6 0 0 0 0-7.9Z"/></svg></button></div>
+     <div class="product-actions launch" data-notify="duo" data-service="https://nandeeko-avisos.nandeeko.workers.dev">
+  <button type="button" class="btn launch-toggle" aria-expanded="false" aria-controls="launch-panel" hidden>
+   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M18.5 9a6.5 6.5 0 0 0-13 0c0 5.3-2.2 6.1-2.2 7.8h17.4c0-1.7-2.2-2.5-2.2-7.8ZM9.7 20a2.7 2.7 0 0 0 4.6 0M12 2.5V1.6"/></svg><span>Avisarme cuando esté disponible</span><span hidden>Aviso de lanzamiento</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg>
+  </button>
+  <button type="button" class="save icon-btn  js" data-save="duo" data-title="Cajonera y clasificador" aria-label="Guardar Cajonera y clasificador" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20.5 4.9a5.6 5.6 0 0 0-7.9 0l-.6.7-.7-.7a5.6 5.6 0 0 0-7.9 7.9l8.6 8.3 8.5-8.3a5.6 5.6 0 0 0 0-7.9Z"/></svg></button>
+  <div id="launch-panel" hidden>
+   <form id="launch-form" method="post" novalidate aria-label="Recibir un aviso de lanzamiento">
+    <div class="launch-field">
+     <label for="launch-email">Correo electrónico</label>
+     <input id="launch-email" type="email" name="email" required autocomplete="email" autocapitalize="none" inputmode="email" spellcheck="false" maxlength="254" aria-describedby="launch-email-error">
+     <span id="launch-email-error" class="launch-invalid" hidden></span>
+    </div>
+    <div class="launch-field">
+     <label for="launch-name">Nombre <span>(opcional)</span></label>
+     <input id="launch-name" type="text" name="name" autocomplete="given-name" maxlength="60" aria-describedby="launch-name-error">
+     <span id="launch-name-error" class="launch-invalid" hidden></span>
+    </div>
+    <div hidden><label for="launch-site">Website</label><input id="launch-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <p class="launch-info">Te enviaremos un enlace de confirmación y un único aviso cuando este producto esté disponible.
+     <a class="inline-link" href="../es/privacidad.html#launch-privacy" target="_blank" rel="noopener noreferrer">Privacidad</a></p>
+    <p class="launch-invalid" role="alert" hidden></p>
+    <button class="btn launch-send" type="submit"><span>Enviar enlace</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+   </form>
+   <div class="launch-done" tabindex="-1" hidden>
+    <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><div><h2>Revisa tu correo</h2>
+    <p>Abre el enlace para confirmar el aviso. Si ya lo confirmaste, está todo listo.</p>
+    <button type="button" class="text-btn launch-another">Usar otro correo</button></div>
+   </div>
+  </div>
+  <a href="../es/index.html#products" class="btn outline view-range">Ver la colección<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+ </div>
      <div class="folds"><details class="fold" id="dimensions" open><summary>Medidas del prototipo<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><div class="fold-body"><div class="measurements"><div class="unit-head"><strong>Cajonera</strong><div role="group" class="units js" aria-label="Unidades"><button type="button" aria-label="in · Pulgadas" data-unit="in" aria-pressed="false">in</button><button type="button" aria-label="cm · Centímetros" data-unit="cm" aria-pressed="true">cm</button></div></div>
   <dl aria-live="polite" aria-label="Cajonera" class="measure-data"><div><dt>Ancho</dt><dd data-in="13 in" data-cm="33 cm">33 cm</dd></div><div><dt>Fondo</dt><dd data-in="7,5 in" data-cm="19 cm">19 cm</dd></div><div><dt>Alto</dt><dd data-in="6,3 in" data-cm="16 cm">16 cm</dd></div></dl><div class="unit-head"><strong>Clasificador</strong></div>
   <dl aria-live="polite" aria-label="Clasificador" class="measure-data"><div><dt>Ancho</dt><dd data-in="11,3 in" data-cm="28,6 cm">28,6 cm</dd></div><div><dt>Fondo</dt><dd data-in="5,9 in" data-cm="15 cm">15 cm</dd></div><div><dt>Alto</dt><dd data-in="5,7 in" data-cm="14,6 cm">14,6 cm</dd></div></dl><p>Medidas exteriores aproximadas de cada pieza del prototipo. Deja espacio delante para abrir los cajones. Las carpetas y los útiles se muestran como referencia de tamaño.</p></div></div></details><details class="fold"  ><summary>¿Cuándo estará disponible?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><div class="fold-body"><p>Estamos trabajando en este diseño. Todavía no hay precio ni fecha de lanzamiento confirmados y no aceptamos reservas.</p></div></details></div>

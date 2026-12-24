@@ -1,6 +1,7 @@
 import {icon as i} from './icons.mjs';
 import {escape} from './layout.mjs';
 import {price,footprint} from './catalog.mjs';
+import {launchActions} from './launch.mjs';
 
 export const accordion=(name,body,expanded=false,extra='')=>`<details class="fold" ${extra} ${expanded?'open':''}><summary>${name}${i('plus',18)}</summary><div class="fold-body">${body}</div></details>`;
 function planner({t,es,close}){
@@ -83,8 +84,7 @@ export function product(ctx){
  const availability=p.live?`<div class="prices"><span class="detail-price" data-price>${dollars}</span><span>${t('Amazon US','Amazon EE. UU.')}</span></div>
   <div class="product-actions">${buy(p)}${savedBtn(p)}</div>
   <p class="fine"><span data-price>${t('Price checked','Precio consultado el')} <time datetime="${price.date}">${date}</time>. </span>${t('Current price and delivery at Amazon checkout.','Confirma precio y entrega en Amazon antes de pagar.')}</p>`
-  :`<div class="prototype"><h2>${t('Design preview','Vista previa del diseño')}</h2><p>${t('This product is in development and unavailable for purchase. The final design may change.','Este producto está en desarrollo y todavía no está a la venta. El diseño final puede cambiar.')}</p></div>
-  <div class="product-actions">${a('home',t('See the full collection','Ver la colección')+i('arrow',18),'btn outline','#products')}${savedBtn(p)}</div>`;
+  :launchActions(ctx);
  return `<div class="wrap">${navi(p.name)}
   <section class="product-layout">${gallery(ctx)}
     <div class="product-text">

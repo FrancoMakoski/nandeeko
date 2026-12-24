@@ -1,5 +1,6 @@
 // Conjunto de pictogramas de trazo uniforme.
 const forms={
+ bell:'<path d="M18.5 9a6.5 6.5 0 0 0-13 0c0 5.3-2.2 6.1-2.2 7.8h17.4c0-1.7-2.2-2.5-2.2-7.8ZM9.7 20a2.7 2.7 0 0 0 4.6 0M12 2.5V1.6"/>',
  pan:'<path d="M7.5 9.5C4.1 10.1 2 11.4 2 13c0 2.2 4.5 4 10 4s10-1.8 10-4c0-1.6-2.1-2.9-5.5-3.5M13 14l-3 3 3 3"/><circle cx="12" cy="7" r="2.5"/>',
  pause:'<path d="M8 5v14m8-14v14" stroke-width="3"/>',
  ruler:'<path d="M2.5 7h19v10h-19zM6 7v4m4-4v3m4-3v4m4-4v3"/>',

@@ -8,6 +8,7 @@ import {checkAmazonButtons} from './amazon.mjs';
 import {origin,paths,support,storefront,price} from './catalog.mjs';
 import {home} from './home.mjs';
 import {product} from './products.mjs';
+import {canNotify} from './launch.mjs';
 import {ideas,story,helpPage,privacy} from './pages.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 // Al cambiar una toma también cambia su URL en el navegador y en los enlaces compartidos.
@@ -83,7 +84,9 @@ function render(id,locale){
  <meta name="twitter:card" content="summary_large_image">
  <link rel="icon" type="image/png" sizes="32x32" href="${prefix}assets/favicon-32x32.png">
  <link rel="stylesheet" href="${prefix}${versioned('styles.css')}">
- <script src="${prefix}${versioned('script.js')}" defer></script>
+ <script src="${prefix}${versioned('script.js')}" defer></script>${canNotify(p)?`
+ <link rel="stylesheet" href="${prefix}${versioned('assets/launch.css')}">
+ <script src="${prefix}${versioned('assets/launch.js')}" defer></script>`:''}
  <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
  <noscript><style>.js,[data-price]{display:none!important}.before-pic,.before-label,.after-label{display:none}</style></noscript>
 </head>

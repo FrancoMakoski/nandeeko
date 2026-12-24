@@ -24,6 +24,8 @@
  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
  <link rel="stylesheet" href="styles.css?v=83f9cc1bdc00">
  <script src="script.js?v=0cab3db75914" defer></script>
+ <link rel="stylesheet" href="assets/launch.css?v=625cf5d9d1cc">
+ <script src="assets/launch.js?v=14473208c191" defer></script>
  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Desk Drawers and File Sorter · In development | NANDEEKO","inLanguage":"en","url":"https://nandeeko.com/bamboo-drawers-and-file-sorter.html","description":"Design in development. Keep folders upright and tuck pens and sticky notes into two wide drawers. The pieces stand on their own, so you can place them together or at opposite ends of your desk."}</script>
  <noscript><style>.js,[data-price]{display:none!important}.before-pic,.before-label,.after-label{display:none}</style></noscript>
 </head>
@@ -75,8 +77,37 @@
      <h1>Desk Drawers and File Sorter</h1>
      <p class="finish"><span class="sample duo"></span>Natural bamboo</p>
      <p class="desc">Keep folders upright and tuck pens and sticky notes into two wide drawers. The pieces stand on their own, so you can place them together or at opposite ends of your desk.</p>
-     <div class="prototype"><h2>Design preview</h2><p>This product is in development and unavailable for purchase. The final design may change.</p></div>
-  <div class="product-actions"><a href="index.html#products" class="btn outline">See the full collection<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><button type="button" class="save icon-btn  js" data-save="duo" data-title="Desk Drawers and File Sorter" aria-label="Save Desk Drawers and File Sorter" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20.5 4.9a5.6 5.6 0 0 0-7.9 0l-.6.7-.7-.7a5.6 5.6 0 0 0-7.9 7.9l8.6 8.3 8.5-8.3a5.6 5.6 0 0 0 0-7.9Z"/></svg></button></div>
+     <div class="product-actions launch" data-notify="duo" data-service="https://nandeeko-avisos.nandeeko.workers.dev">
+  <button type="button" class="btn launch-toggle" aria-expanded="false" aria-controls="launch-panel" hidden>
+   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M18.5 9a6.5 6.5 0 0 0-13 0c0 5.3-2.2 6.1-2.2 7.8h17.4c0-1.7-2.2-2.5-2.2-7.8ZM9.7 20a2.7 2.7 0 0 0 4.6 0M12 2.5V1.6"/></svg><span>Notify me when available</span><span hidden>Launch notification</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg>
+  </button>
+  <button type="button" class="save icon-btn  js" data-save="duo" data-title="Desk Drawers and File Sorter" aria-label="Save Desk Drawers and File Sorter" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20.5 4.9a5.6 5.6 0 0 0-7.9 0l-.6.7-.7-.7a5.6 5.6 0 0 0-7.9 7.9l8.6 8.3 8.5-8.3a5.6 5.6 0 0 0 0-7.9Z"/></svg></button>
+  <div id="launch-panel" hidden>
+   <form id="launch-form" method="post" novalidate aria-label="Get a launch notification">
+    <div class="launch-field">
+     <label for="launch-email">Email address</label>
+     <input id="launch-email" type="email" name="email" required autocomplete="email" autocapitalize="none" inputmode="email" spellcheck="false" maxlength="254" aria-describedby="launch-email-error">
+     <span id="launch-email-error" class="launch-invalid" hidden></span>
+    </div>
+    <div class="launch-field">
+     <label for="launch-name">First name <span>(optional)</span></label>
+     <input id="launch-name" type="text" name="name" autocomplete="given-name" maxlength="60" aria-describedby="launch-name-error">
+     <span id="launch-name-error" class="launch-invalid" hidden></span>
+    </div>
+    <div hidden><label for="launch-site">Website</label><input id="launch-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <p class="launch-info">We’ll email you a confirmation link and one alert when this product is available.
+     <a class="inline-link" href="privacy.html#launch-privacy" target="_blank" rel="noopener noreferrer">Privacy</a></p>
+    <p class="launch-invalid" role="alert" hidden></p>
+    <button class="btn launch-send" type="submit"><span>Send confirmation link</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+   </form>
+   <div class="launch-done" tabindex="-1" hidden>
+    <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><div><h2>Check your inbox</h2>
+    <p>Follow the link to confirm your request. If you’ve already confirmed, you’re all set.</p>
+    <button type="button" class="text-btn launch-another">Use another email</button></div>
+   </div>
+  </div>
+  <a href="index.html#products" class="btn outline view-range">See the full collection<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+ </div>
      <div class="folds"><details class="fold" id="dimensions" open><summary>Prototype dimensions<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><div class="fold-body"><div class="measurements"><div class="unit-head"><strong>Drawer unit</strong><div role="group" class="units js" aria-label="Units"><button type="button" aria-label="in · Inches" data-unit="in" aria-pressed="true">in</button><button type="button" aria-label="cm · Centimeters" data-unit="cm" aria-pressed="false">cm</button></div></div>
   <dl aria-live="polite" aria-label="Drawer unit" class="measure-data"><div><dt>Width</dt><dd data-in="13 in" data-cm="33 cm">13 in</dd></div><div><dt>Depth</dt><dd data-in="7.5 in" data-cm="19 cm">7.5 in</dd></div><div><dt>Height</dt><dd data-in="6.3 in" data-cm="16 cm">6.3 in</dd></div></dl><div class="unit-head"><strong>File sorter</strong></div>
   <dl aria-live="polite" aria-label="File sorter" class="measure-data"><div><dt>Width</dt><dd data-in="11.3 in" data-cm="28.6 cm">11.3 in</dd></div><div><dt>Depth</dt><dd data-in="5.9 in" data-cm="15 cm">5.9 in</dd></div><div><dt>Height</dt><dd data-in="5.7 in" data-cm="14.6 cm">5.7 in</dd></div></dl><p>Approximate outside dimensions of each piece in the current design. Leave room in front to open the drawers. Folders and stationery are shown for scale.</p></div></div></details><details class="fold"  ><summary>When will it be available?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><div class="fold-body"><p>We’re working on this design. There is no confirmed release date or price, and we are not taking preorders.</p></div></details></div>

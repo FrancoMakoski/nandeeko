@@ -119,5 +119,7 @@ Sitemap: ${origin}/sitemap.xml`);
 const jump=(target,title)=>`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta http-equiv="refresh" content="0;url=${escape(target)}"><title>${title}</title></head><body><a href="${escape(target)}">${title}</a></body></html>`;
 write('renders.html',jump('desk-ideas.html','NANDEEKO | Desk ideas'));
-write('review/index.html',jump('https://www.amazon.com/review/create-review?asin='+storefront.split('/').pop(),'Review your NANDEEKO organizer on Amazon'));
+// El QR impreso en la tarjeta de FBA-0032 abre /review/fba-0032: no cambiar ni borrar esa ruta. Cada producto lleva la suya.
+write('review/fba-0032/index.html',jump('https://www.amazon.com/review/create-review?asin='+storefront.split('/').pop(),'Review your NANDEEKO organizer on Amazon'));
+write('review/index.html',jump('/','NANDEEKO'));
 console.log('Páginas del catálogo generadas',entries.length);

@@ -9,13 +9,15 @@ La colección combina el logotipo original en negro, papel marfil, verde oscuro 
 | Portada | Una escena horizontal 2,35 a 1 y otra vertical 2 a 3 por producto. Dejar libre la zona de lectura a la izquierda o arriba y el producto despejado. El cambio de escena es manual, sin flechas, contador ni etiquetas sobre el producto. |
 | Colección | Vista completa con fondo de estudio claro. La segunda imagen muestra un detalle o una pieza en uso. Reservar un margen superior para el estado y los favoritos, especialmente en la vista de cuatro columnas. |
 | Ficha | Mostrar la configuración, los materiales y los accesorios incluidos. Identificar con claridad cada prototipo. |
-| Antes y después | Las dos imágenes se renderizan con la misma cámara en proporción 5 a 4. A la derecha, el cable de carga llega por la ranura del soporte. Conservar visible esta zona en el encuadre móvil. |
+| Antes y después | Las dos imágenes se renderizan con la misma cámara en proporción 5 a 4. A la derecha, el cable pasa por la abertura entre las patas del soporte y sube al teléfono. Mantener el tramo sobrante detrás y la abertura visible en móvil. |
+| Detalle de carga | La sección «De cerca» del organizador muestra el paso del cable en primer plano. La galería conserva una vista del soporte vacío para distinguir los dos ángulos de apoyo. |
 | Ideas | El escritorio se muestra en formato 16 a 9. Los tres botones abren enlaces a las fichas. El listado que sigue a la imagen permite llegar a las mismas fichas sin usar los botones. |
 | Imágenes sociales | JPEG de 1200 por 630 píxeles con el producto principal visible. |
 
 ## Entregables
 
 - Las escenas de ambiente se usan para ilustrar el uso. Las vistas de estudio y los giros parten de modelos 3D de producto.
+- En las escenas del escritorio, Image aporta texturas de café, gres verde y marfil, roble, cuero, fieltro y cordón trenzado. Blender Cycles calcula la iluminación, los reflejos y las imágenes finales sobre la geometría de los productos. Los mapas de materiales se conservan en el estudio.
 - Las imágenes de la colección se publican en WebP. La portada incluye AVIF y una alternativa en WebP para cada tamaño.
 - La vista frontal del organizador conserva la escala común de la cajonera, los dos portalápices y el soporte de teléfono.
 - Los diseños en desarrollo se presentan sin precio, fecha de lanzamiento ni opción de compra.

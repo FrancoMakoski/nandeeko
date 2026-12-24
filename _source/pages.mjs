@@ -7,6 +7,11 @@ export function ideas(ctx){
  const title=t('Desk ideas','Ideas para tu escritorio');
  // Solo se señalan los productos que aparecen en la imagen del escritorio.
  const pictured=['headphones','rack','organizer'].map(id=>c.find(item=>item.id===id));
+ const captions={
+  writing:t('An open notebook in front of the laptop, with the bamboo drawers and pen holders to the right.','Cuaderno abierto frente al portátil, con la cajonera de bambú y los portalápices a la derecha.'),
+  screen:t('A phone to the left of the monitor and a bamboo organizer on the right leave the keyboard area clear.','Teléfono a la izquierda del monitor y organizador de bambú a la derecha, con el espacio del teclado despejado.'),
+  small:t('An open notebook next to a closed laptop, with the phone stand set apart from the drawers.','Cuaderno abierto junto al portátil cerrado, con el soporte del teléfono separado de la cajonera.')
+ };
  const uses=[
   ['writing',t('Keep the writing side clear','Deja espacio para escribir'),t('Put the drawer unit in the back corner of your desk. Attach both pen holders on the side closest to your writing hand, then give your open notebook the space in front of you.','Coloca la cajonera en una esquina del fondo. Fija los dos portalápices del lado de tu mano dominante y reserva el frente para abrir el cuaderno.')],
   ['screen',t('Give the screen some space','Despeja el espacio frente a la pantalla'),t('Leave the area between your keyboard and monitor free. Move small cables into a drawer and set the phone stand to one side so a notification won’t cover what you’re reading.','Despeja el área entre el teclado y el monitor. Guarda los cables pequeños en un cajón y coloca el teléfono a un lado para que no tape lo que estás leyendo.')],
@@ -28,7 +33,7 @@ export function ideas(ctx){
    <p>${t('The phone and laptop show','En las pantallas del teléfono y del portátil se ve')} <em>Yosemite</em>, ${t('photographed by Nils Rasmusson on Unsplash.','una fotografía de Nils Rasmusson publicada en Unsplash.')}</p>
   </details>
   <section class="feature-list" data-reveal><h2>${t('Three ways to make space','Tres maneras de ganar espacio')}</h2>
-   <div class="cards">${uses.map(([key,name,detail])=>`<article class="feature idea">${img(key,name,'','(max-width:680px) 94vw,31vw')}<h3>${name}</h3><p>${detail}</p></article>`).join('')}</div>
+   <div class="cards">${uses.map(([key,name,detail])=>`<article class="feature idea">${img(key,captions[key],'','(max-width: 700px) 90vw, 31vw')}<h3>${name}</h3><p>${detail}</p></article>`).join('')}</div>
    <div class="center-action">${a('organizer',t('Explore the organizer','Ver el organizador')+i('arrow',18),'btn')}</div>
   </section>
  </div>`;

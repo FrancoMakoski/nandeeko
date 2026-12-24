@@ -13,7 +13,7 @@ export function context(id,locale){
  const a=(key,txt,cls='',hash='')=>`<a href="${link(key,hash)}" class="${cls}">${txt}</a>`;
  const imageSet=key=>{
   const src=prefix+'assets/media/'+key;
-  const wide=key==='office'?2400:['writing','small','screen','before','after'].includes(key)?1920:['organizer','open','left','pencils','inside','phone','grain','duo','folders','sorter','stationery','flatpack','letterdesk'].includes(key)?2048:1440;
+  const wide=key==='office'?2400:['writing','small','screen','before','after','charging'].includes(key)?1920:['organizer','open','left','pencils','inside','phone','grain','duo','folders','sorter','stationery','flatpack','letterdesk'].includes(key)?2048:1440;
   return [src+'-sm.webp 660w',...(wide>1440?[src+'-md.webp 1180w']:[]),src+'.webp '+wide+'w'].join(', ');
  };
  const img=(key,alt,props='',sizes='(max-width: 720px) 94vw, 46vw',now=false)=>{

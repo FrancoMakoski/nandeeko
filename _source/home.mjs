@@ -12,6 +12,8 @@ export const crop=(x,prefix,first=true)=>{
 };
 export function home(ctx){
  const {t,c,prefix,model,rotate,film,card,a,live,soon,img}=ctx;
+ // El recorte lateral del comparador también necesita píxeles para cubrir la altura.
+ const deskSizes='(max-width: 700px) 95vw, (max-width: 1760px) 50vw, 880px';
  const slides=c.map((x,idx)=>`<div class="slide ${x.id}" data-slide="${idx}" aria-roledescription="${t('slide','diapositiva')}" aria-label="${escape(x.name)}" role="group" ${idx?'hidden inert':''}>
    ${crop(x,prefix,idx===0)}
    <div class="hero-copy wrap">
@@ -44,8 +46,8 @@ export function home(ctx){
   </section>
   <section id="workspace" class="workspace wrap" aria-labelledby="workspace-title" data-reveal>
     <div class="compare" style="--pos:42%">
-     ${img('after',t('Pens in the bamboo holders. A charging cable runs up through the stand to the bottom of the phone.','Lápices en los portalápices de bambú. El cable de carga pasa por la abertura del soporte y se conecta al teléfono por debajo.'))}
-     <div class="before-pic">${img('before',t('The same desk with loose pens and pencils around a phone charging next to a laptop.','El mismo escritorio con los útiles sueltos y el teléfono cargando sobre la mesa junto al portátil.'))}</div>
+     ${img('after',t('Pens in the bamboo holders and a phone on its stand. The charging cable runs through the notch between the feet and plugs into the bottom of the phone.','Lápices en los portalápices de bambú y teléfono en su soporte. El cable de carga pasa por el hueco entre las patas y se conecta al teléfono por debajo.'),'',deskSizes)}
+     <div class="before-pic">${img('before',t('The same desk with loose pens and pencils around a phone charging next to a laptop.','El mismo escritorio con los útiles sueltos y el teléfono cargando sobre la mesa junto al portátil.'),'',deskSizes)}</div>
      <span class="before-label">${t('Before','Antes')}</span><span class="after-label">${t('After','Después')}</span>
      <div class="handle js">${i('slide',23)}</div>
      <input class="js" type="range" min="0" max="100" value="42" aria-label="${t('Compare before and after','Comparar antes y después')}">
@@ -53,7 +55,7 @@ export function home(ctx){
     <div class="editorial">
      <div class="eyebrow"><span></span>${t('Desk ideas','Inspiración')}</div>
      <h2 id="workspace-title">${t('Make room <br>for <em>your work.</em>','Más espacio <br>para <em>crear.</em>')}</h2>
-     <p>${t('Keep your pens within reach and run your charging cable through the phone stand. That leaves the middle of the desk free for your notebook.','Deja los lápices a mano y pasa el cable de carga por la abertura del soporte. Así queda espacio en el centro para abrir el cuaderno.')}</p>
+     <p>${t('Keep your pens within reach and run the charging cable through the ','Deja los lápices a mano y pasa el cable de carga por la ')}${a('organizer',t('notch at the base of the phone stand','ranura inferior del soporte'),'inline-link','#charging')}${t('. That leaves the middle of the desk free for your notebook.','. Así queda espacio en el centro para abrir el cuaderno.')}</p>
      ${a('ideas',t('Explore desk ideas','Ver ideas para tu escritorio')+i('arrow',19),'underline-link')}
     </div>
   </section>

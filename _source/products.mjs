@@ -98,7 +98,7 @@ export function product(ctx){
   </section>
   ${p.live?planner(ctx):''}
   <section class="feature-list" data-reveal><h2>${t('A closer look','De cerca')}</h2>
-   <div class="cards ${p.live?'':'pair'}">${p.features.map(([key,title,copy])=>`<article class="feature">${img(key,title,'',p.live?'(max-width: 680px) 92vw, 31vw':'(max-width: 680px) 92vw, 46vw')}<h3>${title}</h3><p>${copy}</p></article>`).join('')}</div>
+   <div class="cards ${p.live?'':'pair'}">${p.features.map(([key,title,copy,alt=title])=>`<article class="feature"${key==='charging'?' id="charging"':''}>${img(key,alt,'',p.live?'(max-width: 700px) 90vw, 31vw':'(max-width: 700px) 90vw, 46vw')}<h3>${title}</h3><p>${copy}</p></article>`).join('')}</div>
   </section>
   <section class="related" data-reveal><h2>${t('More from the collection','También en la colección')}</h2>
    <div class="cards">${c.filter(x=>x.id!==p.id).map(card).join('')}</div>

@@ -43,7 +43,7 @@ export function catalog(t){
    features:[
     ['inside',t('Room for the little things','Espacio para lo pequeño'),t('Put the items you reach for first in the top drawer. Use the lower drawer for spare cords, sticky notes and small supplies.','Reserva el cajón superior para lo que usas a diario. En el inferior puedes guardar cables, notas adhesivas y otros accesorios.')],
     ['pencils',t('Left or right? You decide.','¿Izquierda o derecha? Tú eliges.'),t('The two pen holders attach magnetically to the side of the drawer unit. Move both to the hand you write with.','Los portalápices se sujetan a los costados con imanes. Coloca los dos del lado de tu mano dominante.')],
-    ['phone',t('Two ways to see your screen','Dos ángulos para tu pantalla'),t('The stand is a separate piece. Use the lower slot for a more upright phone or the upper one for a more relaxed angle.','El soporte es independiente. La ranura inferior deja el teléfono más vertical y la superior lo inclina hacia atrás.')]
+    ['charging',t('Tuck the cable away','El cable queda detrás'),t('Run your cable through the notch between the feet and plug it in from below. The two slots in the back let you choose the angle of your screen.','Pasa el cable por el hueco entre las patas y conéctalo al teléfono por debajo. Las dos ranuras del respaldo te permiten elegir la inclinación de la pantalla.'),t('A braided charging cable curves into the bottom notch of the bamboo stand beneath the phone.','Primer plano del cable trenzado que se curva bajo el teléfono y pasa por la abertura inferior del soporte de bambú.')]
    ]
   },
   {
